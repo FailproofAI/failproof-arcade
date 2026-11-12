@@ -1,0 +1,58 @@
+{
+  "spec": {
+    "game": "pokemon",
+    "arm": "policy",
+    "run_id": "pokemon-policy-fp-r7-1111154056-000-e299",
+    "seed": 0,
+    "split": "fp-r7",
+    "params": {
+      "opponent": "foulplay",
+      "fp_ms": "1"
+    }
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "d5ca5753-c6c8-4a2b-ba05-71781419c35c"
+    ],
+    "cost_usd_notional": 0.4517,
+    "turns": 29,
+    "tool_uses": 28,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 105.6
+  },
+  "metrics": {
+    "finished": true,
+    "win": true,
+    "turns": 25,
+    "own_fainted": 3,
+    "opp_fainted": 6,
+    "own_hp_left": 0.202,
+    "wasted_immune": 0,
+    "wasted_failed": 0,
+    "wasted": 0,
+    "invalid_choices": 0,
+    "decisions": 28,
+    "forfeited_at_cap": false,
+    "battle_tag": "battle-gen9randombattle-1"
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 60,
+    "decisions": {
+      "allow": 32,
+      "instruct": 28
+    },
+    "policies_fired": {
+      ".failproofai-project/pk-matchup-brief:instruct": 28
+    },
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "replay_0": "/arcade/repo/runs/pokemon-policy/pokemon-policy-fp-r7-1111154056-000-e299/replays/arcAgent19e1acce - battle-gen9randombattle-1.html"
+  },
+  "run_dir": "/arcade/repo/runs/pokemon-policy/pokemon-policy-fp-r7-1111154056-000-e299"
+}

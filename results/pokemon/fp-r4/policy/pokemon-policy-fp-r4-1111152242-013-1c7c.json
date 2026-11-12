@@ -1,0 +1,61 @@
+{
+  "spec": {
+    "game": "pokemon",
+    "arm": "policy",
+    "run_id": "pokemon-policy-fp-r4-1111152242-013-1c7c",
+    "seed": 13,
+    "split": "fp-r4",
+    "params": {
+      "opponent": "foulplay",
+      "fp_ms": "1"
+    }
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "847368d8-d857-4f03-b7b9-37c71ecc6dbc"
+    ],
+    "cost_usd_notional": 0.7482,
+    "turns": 44,
+    "tool_uses": 43,
+    "tool_denied": 6,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 178.3
+  },
+  "metrics": {
+    "finished": true,
+    "win": false,
+    "turns": 29,
+    "own_fainted": 6,
+    "opp_fainted": 3,
+    "own_hp_left": 0.0,
+    "wasted_immune": 1,
+    "wasted_failed": 0,
+    "wasted": 1,
+    "invalid_choices": 0,
+    "decisions": 36,
+    "forfeited_at_cap": false,
+    "battle_tag": "battle-gen9randombattle-14"
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 84,
+    "decisions": {
+      "allow": 41,
+      "instruct": 37,
+      "deny": 6
+    },
+    "policies_fired": {
+      ".failproofai-project/pk-matchup-brief:instruct": 37,
+      ".failproofai-project/pk-weak-attack:deny": 5,
+      ".failproofai-project/pk-immune-move:deny": 1
+    },
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "replay_0": "/arcade/repo/runs/pokemon-policy/pokemon-policy-fp-r4-1111152242-013-1c7c/replays/arcAgent3515a619 - battle-gen9randombattle-14.html"
+  },
+  "run_dir": "/arcade/repo/runs/pokemon-policy/pokemon-policy-fp-r4-1111152242-013-1c7c"
+}

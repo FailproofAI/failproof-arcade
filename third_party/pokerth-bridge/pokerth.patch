@@ -1,0 +1,356 @@
+diff -ruN a/src/engine/local_engine/localhand.cpp b/src/engine/local_engine/localhand.cpp
+--- a/src/engine/local_engine/localhand.cpp	2017-08-16 17:54:31.000000000 +0530
++++ b/src/engine/local_engine/localhand.cpp	2026-11-12 08:17:18.106234923 +0530
+@@ -39,6 +39,9 @@
+ #include "engine_msg.h"
+ 
+ #include <iostream>
++#include <random>
++#include <algorithm>
++#include <cstdlib>
+ 
+ using namespace std;
+ 
+@@ -66,7 +69,15 @@
+ 		40, 41, 42, 43, 44, 45, 46, 47, 48, 49,
+ 		50, 51
+ 	};
+-	Tools::ShuffleArrayNonDeterministic(cardsArray, NumCards);
++	// failproof-arcade: deterministic deck per (ARCADE_DECK_SEED, hand id) for duplicate play
++	const char *arcadeSeed = getenv("ARCADE_DECK_SEED");
++	const bool arcadeSwap = getenv("ARCADE_SWAP") && getenv("ARCADE_SWAP")[0] == '1';
++	if (arcadeSeed) {
++		std::mt19937 arcadeRng((unsigned) strtoul(arcadeSeed, NULL, 10) * 1000003u + (unsigned) id);
++		std::shuffle(&cardsArray[0], &cardsArray[NumCards], arcadeRng);
++	} else {
++		Tools::ShuffleArrayNonDeterministic(cardsArray, NumCards);
++	}
+ 	int tempBoardArray[5];
+ 	int tempPlayerArray[2];
+ 	int tempPlayerAndBoardArray[7];
+@@ -84,8 +95,9 @@
+ 		(*it)->getMyBestHandPosition(bestHandPos);
+ 
+ 		for(j=0; j<2; j++) {
+-			tempPlayerArray[j] = cardsArray[2*k+j+5];
+-			tempPlayerAndBoardArray[j] = cardsArray[2*k+j+5];
++			int arcadeK = (arcadeSwap && activePlayerList->size() == 2) ? 1 - k : k;
++			tempPlayerArray[j] = cardsArray[2*arcadeK+j+5];
++			tempPlayerAndBoardArray[j] = cardsArray[2*arcadeK+j+5];
+ 		}
+ 
+ 		(*it)->setMyCards(tempPlayerArray);
+diff -ruN a/src/gui/qt/gametable/arcadebridge.h b/src/gui/qt/gametable/arcadebridge.h
+--- a/src/gui/qt/gametable/arcadebridge.h	1970-01-01 05:30:00.000000000 +0530
++++ b/src/gui/qt/gametable/arcadebridge.h	2026-11-12 08:17:02.965834695 +0530
+@@ -0,0 +1,122 @@
++// failproof-arcade bridge (AGPL-3+, same as PokerTH). Lets an external agent sit in the
++// human seat of a LOCAL PokerTH game. Active only when ARCADE_BRIDGE=host:port is set.
++// Protocol: newline-delimited JSON over TCP. Events {"ev":"hand_start"|"decide"|"game_over",...};
++// only "decide" waits for a reply {"action":"fold|check|call|raise|allin","add":N}.
++#ifndef ARCADEBRIDGE_H
++#define ARCADEBRIDGE_H
++
++#include <QCoreApplication>
++#include <QJsonDocument>
++#include <QJsonObject>
++#include <QByteArray>
++#include <string>
++#include <cstdlib>
++#include <cstring>
++#include <unistd.h>
++#include <poll.h>
++#include <netdb.h>
++#include <sys/socket.h>
++
++namespace arcade
++{
++
++inline bool enabled()
++{
++	return getenv("ARCADE_BRIDGE") != nullptr;
++}
++
++inline int &fd()
++{
++	static int f = -1;
++	return f;
++}
++
++inline bool ensureConnected()
++{
++	if (fd() >= 0) return true;
++	const char *spec = getenv("ARCADE_BRIDGE");
++	if (!spec) return false;
++	std::string s(spec);
++	size_t c = s.rfind(':');
++	if (c == std::string::npos) return false;
++	std::string host = s.substr(0, c), port = s.substr(c + 1);
++	for (int attempt = 0; attempt < 200; attempt++) {
++		struct addrinfo hints, *res = nullptr;
++		memset(&hints, 0, sizeof(hints));
++		hints.ai_family = AF_UNSPEC;
++		hints.ai_socktype = SOCK_STREAM;
++		if (getaddrinfo(host.c_str(), port.c_str(), &hints, &res) == 0 && res) {
++			int f = socket(res->ai_family, res->ai_socktype, res->ai_protocol);
++			if (f >= 0 && ::connect(f, res->ai_addr, res->ai_addrlen) == 0) {
++				freeaddrinfo(res);
++				fd() = f;
++				return true;
++			}
++			if (f >= 0) close(f);
++			freeaddrinfo(res);
++		}
++		usleep(100000);
++	}
++	return false;
++}
++
++inline void send(const QJsonObject &o)
++{
++	if (!ensureConnected()) return;
++	QByteArray b = QJsonDocument(o).toJson(QJsonDocument::Compact);
++	b.append('\n');
++	const char *p = b.constData();
++	size_t left = b.size();
++	while (left) {
++		ssize_t n = ::write(fd(), p, left);
++		if (n <= 0) {
++			_exit(3);    // bridge gone: the harness owns this process
++		}
++		p += n;
++		left -= n;
++	}
++}
++
++// Blocks for one reply line while keeping the Qt event loop (painting) alive.
++inline QJsonObject recv()
++{
++	static QByteArray buf;
++	for (;;) {
++		int nl = buf.indexOf('\n');
++		if (nl >= 0) {
++			QByteArray line = buf.left(nl);
++			buf.remove(0, nl + 1);
++			return QJsonDocument::fromJson(line).object();
++		}
++		struct pollfd p;
++		p.fd = fd();
++		p.events = POLLIN;
++		int r = poll(&p, 1, 30);
++		QCoreApplication::processEvents();
++		if (r > 0) {
++			char tmp[4096];
++			ssize_t n = ::read(fd(), tmp, sizeof(tmp));
++			if (n <= 0) _exit(3);
++			buf.append(tmp, n);
++		}
++	}
++}
++
++// Deterministic deck for duplicate play: seed from ARCADE_DECK_SEED and the hand number.
++inline bool deckSeed(unsigned &seed)
++{
++	const char *s = getenv("ARCADE_DECK_SEED");
++	if (!s) return false;
++	seed = (unsigned) strtoul(s, nullptr, 10);
++	return true;
++}
++
++inline bool swapSeats()
++{
++	const char *s = getenv("ARCADE_SWAP");
++	return s && s[0] == '1';
++}
++
++} // namespace arcade
++
++#endif
+diff -ruN a/src/gui/qt/gametable/gametableimpl.cpp b/src/gui/qt/gametable/gametableimpl.cpp
+--- a/src/gui/qt/gametable/gametableimpl.cpp	2026-11-12 08:19:03.000000000 +0530
++++ b/src/gui/qt/gametable/gametableimpl.cpp	2026-11-12 08:17:55.800450081 +0530
+@@ -28,6 +28,8 @@
+  * shall include the source code for the parts of OpenSSL used as well       *
+  * as that of the covered work.                                              *
+  *****************************************************************************/
++#include "arcadebridge.h"
++#include <QJsonArray>
+ #include "gametableimpl.h"
+ 
+ #include "mymessagedialogimpl.h"
+@@ -1955,6 +1957,97 @@
+ 		}
+ 		break;
+ 	}
++
++	if (arcade::enabled()) {
++		QTimer::singleShot(0, this, [this]() { arcadeDecide(); });
++	}
++}
++
++QJsonObject gameTableImpl::arcadeState()
++{
++	boost::shared_ptr<Game> game = myStartWindow->getSession()->getCurrentGame();
++	boost::shared_ptr<HandInterface> hand = game->getCurrentHand();
++	QJsonObject o;
++	o["hand"] = hand->getMyID();
++	o["round"] = (int) hand->getCurrentRound();
++	o["small_blind"] = hand->getSmallBlind();
++	o["pot"] = hand->getBoard()->getPot();
++	o["sets"] = hand->getBoard()->getSets();
++	o["highest_set"] = hand->getCurrentBeRo()->getHighestSet();
++	o["minimum_raise"] = hand->getCurrentBeRo()->getMinimumRaise();
++	int board[5];
++	hand->getBoard()->getMyCards(board);
++	int nb = 0;
++	switch (hand->getCurrentRound()) {
++	case GAME_STATE_FLOP: nb = 3; break;
++	case GAME_STATE_TURN: nb = 4; break;
++	case GAME_STATE_RIVER: case GAME_STATE_POST_RIVER: nb = 5; break;
++	default: nb = 0;
++	}
++	QJsonArray b;
++	for (int i = 0; i < nb; i++) b.append(board[i]);
++	o["board"] = b;
++	QJsonArray players;
++	PlayerList seats = hand->getSeatsList();
++	for (PlayerListConstIterator it = seats->begin(); it != seats->end(); ++it) {
++		QJsonObject p;
++		p["id"] = (*it)->getMyID();
++		p["name"] = QString::fromUtf8((*it)->getMyName().c_str());
++		p["cash"] = (*it)->getMyCash();
++		p["set"] = (*it)->getMySet();
++		p["action"] = (int) (*it)->getMyAction();
++		p["active"] = (*it)->getMyActiveStatus();
++		p["button"] = (*it)->getMyButton();
++		p["round_start_cash"] = (*it)->getMyRoundStartCash();
++		if ((*it)->getMyID() == 0) {
++			int c[2];
++			(*it)->getMyCards(c);
++			QJsonArray hc; hc.append(c[0]); hc.append(c[1]);
++			p["cards"] = hc;
++		}
++		players.append(p);
++	}
++	o["players"] = players;
++	// the hand's log text, exactly what a human sees in the log tab
++	QString log = textBrowser_Log->toPlainText();
++	int at = log.lastIndexOf("## Game:");
++	o["log"] = at >= 0 ? log.mid(at) : log.right(2000);
++	return o;
++}
++
++void gameTableImpl::arcadeDecide()
++{
++	boost::shared_ptr<HandInterface> hand = myStartWindow->getSession()->getCurrentGame()->getCurrentHand();
++	boost::shared_ptr<PlayerInterface> me = hand->getSeatsList()->front();
++	if (!me->getMyTurn()) return;
++	QJsonObject o = arcadeState();
++	o["ev"] = "decide";
++	o["call_amount"] = getMyCallAmount();
++	o["can_raise"] = pushButton_BetRaise->text() != "";
++	o["min_add"] = std::min(hand->getCurrentBeRo()->getHighestSet() - me->getMySet() + hand->getCurrentBeRo()->getMinimumRaise(), me->getMyCash());
++	arcade::send(o);
++	QJsonObject r = arcade::recv();
++	QString a = r["action"].toString();
++	int add = r["add"].toInt();
++	if (a == "fold") {
++		if (getMyCallAmount() == 0) myCheck(); else myFold();
++	} else if (a == "check" || a == "call") {
++		myCallCheck();
++	} else if (a == "allin") {
++		myAllIn();
++	} else if (a == "raise") {
++		if (pushButton_BetRaise->text() == "" || add >= me->getMyCash()) {
++			if (pushButton_AllIn->text() == AllInString) myAllIn(); else myCallCheck();
++		} else {
++			int minAdd = hand->getCurrentBeRo()->getHighestSet() - me->getMySet() + hand->getCurrentBeRo()->getMinimumRaise();
++			if (add < minAdd) add = minAdd;
++			QString label = pushButton_BetRaise->text().section("\n", 0, 0);
++			pushButton_BetRaise->setText(label + "\n$" + QString::number(add));
++			mySet();
++		}
++	} else {
++		myCallCheck();
++	}
+ }
+ 
+ void gameTableImpl::startTimeoutAnimation(int playerId, int timeoutSec)
+@@ -2797,6 +2890,11 @@
+ 	}
+ 
+ 	if (playersPositiveCashCounter==1) {
++		if (arcade::enabled()) {
++			QJsonObject o = arcadeState();
++			o["ev"] = "game_over";
++			arcade::send(o);
++		}
+ 
+ 		for (it_c=activePlayerList->begin(); it_c!=activePlayerList->end(); ++it_c) {
+ 
+@@ -2903,6 +3001,11 @@
+ 
+ 	if( !breakAfterCurrentHand) {
+ 		myStartWindow->getSession()->getCurrentGame()->initHand();
++		if (arcade::enabled()) {
++			QJsonObject o = arcadeState();
++			o["ev"] = "hand_start";
++			arcade::send(o);
++		}
+ 		myStartWindow->getSession()->getCurrentGame()->startHand();
+ 	} else {
+ 
+diff -ruN a/src/gui/qt/gametable/gametableimpl.h b/src/gui/qt/gametable/gametableimpl.h
+--- a/src/gui/qt/gametable/gametableimpl.h	2017-08-16 17:54:31.000000000 +0530
++++ b/src/gui/qt/gametable/gametableimpl.h	2026-11-12 08:17:55.564433737 +0530
+@@ -32,6 +32,7 @@
+ #define GAMETABLEIMPL_H
+ 
+ #ifdef GUI_800x480
++#include <QJsonObject>
+ #include "ui_gametable_800x480.h"
+ #include "ui_tabs_800x480.h"
+ #else
+@@ -214,6 +215,8 @@
+ 	//Spieler-Funktionen
+ 	void provideMyActions(int mode = -1);  //mode 0 == called from dealberocards
+ 	void meInAction();
++	void arcadeDecide();
++	QJsonObject arcadeState();
+ 	void disableMyButtons();
+ 	void startTimeoutAnimation(int playerId, int timoutSec);
+ 	void stopTimeoutAnimation(int playerId);
+diff -ruN a/src/gui/qt/startwindow/startwindowimpl.cpp b/src/gui/qt/startwindow/startwindowimpl.cpp
+--- a/src/gui/qt/startwindow/startwindowimpl.cpp	2017-08-16 17:54:31.000000000 +0530
++++ b/src/gui/qt/startwindow/startwindowimpl.cpp	2026-11-12 08:17:28.543152854 +0530
+@@ -29,6 +29,8 @@
+  * as that of the covered work.                                              *
+  *****************************************************************************/
+ #include "startwindowimpl.h"
++#include <QTimer>
++#include <cstdlib>
+ #include "playerinterface.h"
+ #include <gamedata.h>
+ #include <generic/serverguiwrapper.h>
+@@ -263,6 +265,10 @@
+ 		qDebug() << checkForFirstStartAfterUpdated();
+ 	}
+ 
++	// failproof-arcade: start a local game from config defaults when bridged
++	if (getenv("ARCADE_BRIDGE")) {
++		QTimer::singleShot(1500, this, [this]() { startNewLocalGame(); });
++	}
+ }
+ 
+ startWindowImpl::~startWindowImpl()
+@@ -383,6 +389,10 @@
+ 	int tmpDealerPos = 0;
+ 	startData.numberOfPlayers = gameData.maxNumberOfPlayers;
+ 	Tools::GetRand(0, startData.numberOfPlayers-1, 1, &tmpDealerPos);
++	if (getenv("ARCADE_DECK_SEED")) { // failproof-arcade: duplicate play mirrors the button
++		tmpDealerPos = (int)(strtoul(getenv("ARCADE_DECK_SEED"), NULL, 10) % startData.numberOfPlayers);
++		if (getenv("ARCADE_SWAP") && getenv("ARCADE_SWAP")[0] == '1' && startData.numberOfPlayers == 2) tmpDealerPos = 1 - tmpDealerPos;
++	}
+ 	//if(DEBUG_MODE) {
+ 	//    tmpDealerPos = 4;
+ 	//}

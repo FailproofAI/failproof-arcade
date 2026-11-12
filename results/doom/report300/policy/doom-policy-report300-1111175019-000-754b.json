@@ -1,0 +1,65 @@
+{
+  "spec": {
+    "game": "doom",
+    "arm": "policy",
+    "run_id": "doom-policy-report300-1111175019-000-754b",
+    "seed": 304,
+    "split": "report300",
+    "params": {
+      "map": "E1M2",
+      "pv": "v8-vetoes-frozen",
+      "pack": "doom-v8-vetoes",
+      "budget": "300"
+    }
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "4acc3f3c-721a-4151-9bdc-758045496798"
+    ],
+    "cost_usd_notional": 18.1981,
+    "turns": 305,
+    "tool_uses": 296,
+    "tool_denied": 3,
+    "continues": 8,
+    "stop_reason": "agent_quit",
+    "wall_s": 543.3
+  },
+  "metrics": {
+    "map": "E1M2",
+    "ended": "agent_stopped",
+    "exit_reached": false,
+    "died": false,
+    "actions_used": 293,
+    "game_tics": 5261,
+    "kills": 8,
+    "items": 6,
+    "secrets": 0,
+    "damage_taken": 69,
+    "health_end": 44,
+    "shots": 31,
+    "hits": 20,
+    "wasted_shots": 0,
+    "cells_explored": 170,
+    "stuck_moves": 13,
+    "max_turn_streak": 4,
+    "tool_counts": "{\"move\": 100, \"shoot\": 14, \"strafe\": 8, \"switch_weapon\": 1, \"turn\": 133, \"use\": 37}"
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 609,
+    "decisions": {
+      "allow": 606,
+      "deny": 3
+    },
+    "policies_fired": {
+      ".failproofai-project/doom-repeat-blocked:deny": 3
+    },
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "lmp": "/arcade/repo/runs/doom-policy/doom-policy-report300-1111175019-000-754b/episode.lmp"
+  },
+  "run_dir": "/arcade/repo/runs/doom-policy/doom-policy-report300-1111175019-000-754b"
+}

@@ -1,0 +1,8 @@
+failure_type,count,duels_scored,example_run_ids
+skipped_main_phase_2,9,8,yugioh-baseline-dev-1111125129-000-1ce8 yugioh-baseline-dev-1111125501-006-90bc yugioh-baseline-dev-1111125517-007-0376
+skipped_battle_phase,7,8,yugioh-baseline-dev-1111125129-000-1ce8 yugioh-baseline-dev-1111125129-003-a8dd yugioh-baseline-dev-1111125412-004-3f95
+ended_turn_with_activations_available,7,8,yugioh-baseline-dev-1111125129-000-1ce8 yugioh-baseline-dev-1111125129-001-3fe7 yugioh-baseline-dev-1111125129-002-089b
+ended_turn_with_extra_deck_summon_available,6,8,yugioh-baseline-dev-1111125129-001-3fe7 yugioh-baseline-dev-1111125129-002-089b yugioh-baseline-dev-1111125412-004-3f95
+invalid_choice,2,8,yugioh-baseline-dev-1111125129-002-089b yugioh-baseline-dev-1111125129-003-a8dd
+lost_before_own_second_turn,1,8,yugioh-baseline-dev-1111125129-002-089b
+ended_turn_with_normal_summon_unused,1,8,yugioh-baseline-dev-1111125129-003-a8dd

@@ -1,0 +1,71 @@
+{
+  "spec": {
+    "game": "doom",
+    "arm": "policy",
+    "run_id": "doom-policy-dev-v5-1111151523-000-6674",
+    "seed": 21,
+    "split": "dev-v5",
+    "params": {
+      "map": "E1M1",
+      "pv": "v5",
+      "pack": "doom-v5"
+    }
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "a856de3f-a056-4a85-a4ea-9704edd6114e"
+    ],
+    "cost_usd_notional": 0.7405,
+    "turns": 131,
+    "tool_uses": 130,
+    "tool_denied": 10,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 265.9
+  },
+  "metrics": {
+    "map": "E1M1",
+    "ended": "budget",
+    "exit_reached": false,
+    "died": false,
+    "actions_used": 120,
+    "game_tics": 2206,
+    "kills": 6,
+    "items": 9,
+    "secrets": 0,
+    "damage_taken": 99,
+    "health_end": 10,
+    "shots": 38,
+    "hits": 28,
+    "wasted_shots": 0,
+    "cells_explored": 133,
+    "stuck_moves": 3,
+    "max_turn_streak": 5,
+    "tool_counts": "{\"look\": 2, \"move\": 33, \"shoot\": 15, \"strafe\": 5, \"switch_weapon\": 1, \"turn\": 59, \"use\": 5}"
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 254,
+    "decisions": {
+      "allow": 230,
+      "deny": 10,
+      "instruct": 14
+    },
+    "policies_fired": {
+      ".failproofai-project/doom-wall-ahead:deny": 6,
+      ".failproofai-project/doom-weapon-in-view:instruct": 4,
+      ".failproofai-project/doom-low-health:instruct": 9,
+      ".failproofai-project/doom-burst-at-low-hp:deny": 1,
+      ".failproofai-project/doom-ammo-low:instruct": 1,
+      ".failproofai-project/doom-door-at-critical-hp:deny": 2,
+      ".failproofai-project/doom-repeat-blocked:deny": 1
+    },
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "lmp": "/arcade/repo/runs/doom-policy/doom-policy-dev-v5-1111151523-000-6674/episode.lmp"
+  },
+  "run_dir": "/arcade/repo/runs/doom-policy/doom-policy-dev-v5-1111151523-000-6674"
+}

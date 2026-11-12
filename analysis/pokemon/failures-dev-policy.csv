@@ -1,0 +1,4 @@
+failure_type,count,runs_with_it,example_run_ids
+resisted_move_with_neutral_or_better_option,2,2,pokemon-policy-dev-1111113756-004-2256 pokemon-policy-dev-1111113852-006-cbfe
+move_into_type_immunity,2,1,pokemon-policy-dev-1111113852-006-cbfe
+missed_super_effective_option,1,1,pokemon-policy-dev-1111113756-004-2256

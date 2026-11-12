@@ -1,0 +1,60 @@
+{
+  "spec": {
+    "game": "pokemon",
+    "arm": "policy",
+    "run_id": "pokemon-policy-fp-report-1111160810-002-21f8",
+    "seed": 2,
+    "split": "fp-report",
+    "params": {
+      "opponent": "foulplay",
+      "fp_ms": "1"
+    }
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "1e247abd-6d31-46b5-9b93-44167a168161"
+    ],
+    "cost_usd_notional": 0.5982,
+    "turns": 40,
+    "tool_uses": 39,
+    "tool_denied": 1,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 102.9
+  },
+  "metrics": {
+    "finished": true,
+    "win": false,
+    "turns": 32,
+    "own_fainted": 6,
+    "opp_fainted": 2,
+    "own_hp_left": 0.0,
+    "wasted_immune": 1,
+    "wasted_failed": 2,
+    "wasted": 3,
+    "invalid_choices": 0,
+    "decisions": 38,
+    "forfeited_at_cap": false,
+    "battle_tag": "battle-gen9randombattle-63"
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 81,
+    "decisions": {
+      "allow": 42,
+      "instruct": 38,
+      "deny": 1
+    },
+    "policies_fired": {
+      ".failproofai-project/pk-matchup-brief:instruct": 38,
+      ".failproofai-project/pk-pointless-status:deny": 1
+    },
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "replay_0": "/arcade/repo/runs/pokemon-policy/pokemon-policy-fp-report-1111160810-002-21f8/replays/arcAgentd4f098d1 - battle-gen9randombattle-63.html"
+  },
+  "run_dir": "/arcade/repo/runs/pokemon-policy/pokemon-policy-fp-report-1111160810-002-21f8"
+}

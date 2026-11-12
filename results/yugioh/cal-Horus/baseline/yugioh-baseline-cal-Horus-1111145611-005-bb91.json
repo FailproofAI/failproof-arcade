@@ -1,0 +1,57 @@
+{
+  "spec": {
+    "game": "yugioh",
+    "arm": "baseline",
+    "run_id": "yugioh-baseline-cal-Horus-1111145611-005-bb91",
+    "seed": 5,
+    "split": "cal-Horus",
+    "params": {}
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "2e8d1dbf-2502-4dac-86df-ce96a3ab2fa1"
+    ],
+    "cost_usd_notional": 0.1679,
+    "turns": 27,
+    "tool_uses": 26,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 46.9
+  },
+  "metrics": {
+    "decisions": 23,
+    "invalid_choices": 0,
+    "skipped_normal_summon": 0,
+    "missed_lethal": 0,
+    "ended_main_with_options": 0,
+    "chains_declined": 0,
+    "chains_taken": 0,
+    "surrendered_at_cap": false,
+    "outcome": "win",
+    "win": true,
+    "turns": 6,
+    "my_lp": 8000,
+    "opp_lp": 0,
+    "lp_dealt": 8000,
+    "lp_taken": 0,
+    "my_gy_monsters": 0,
+    "cards_left_in_hand": 5,
+    "went_first": false,
+    "duel_wall_s": 48.9
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 0,
+    "decisions": {},
+    "policies_fired": {},
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "decisions": "/arcade/repo/runs/yugioh-baseline/yugioh-baseline-cal-Horus-1111145611-005-bb91/decisions.jsonl",
+    "replay": "/arcade/repo/runs/yugioh-baseline/yugioh-baseline-cal-Horus-1111145611-005-bb91/replay/yugioh-baseline-cal-Horus-1111145611-005-bb91.yrpX"
+  },
+  "run_dir": "/arcade/repo/runs/yugioh-baseline/yugioh-baseline-cal-Horus-1111145611-005-bb91"
+}

@@ -1,0 +1,58 @@
+{
+  "spec": {
+    "game": "pokemon",
+    "arm": "policy",
+    "run_id": "pokemon-policy-dev3-1111115356-003-1c10",
+    "seed": 3,
+    "split": "dev3",
+    "params": {}
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "1c8c2654-308e-45ab-a581-8435f84185dd"
+    ],
+    "cost_usd_notional": 0.287,
+    "turns": 25,
+    "tool_uses": 24,
+    "tool_denied": 2,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 112.6
+  },
+  "metrics": {
+    "finished": true,
+    "win": false,
+    "turns": 17,
+    "own_fainted": 6,
+    "opp_fainted": 1,
+    "own_hp_left": 0.0,
+    "wasted_immune": 0,
+    "wasted_failed": 0,
+    "wasted": 0,
+    "invalid_choices": 0,
+    "decisions": 22,
+    "forfeited_at_cap": false,
+    "battle_tag": "battle-gen9randombattle-4"
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 50,
+    "decisions": {
+      "allow": 27,
+      "deny": 2,
+      "instruct": 21
+    },
+    "policies_fired": {
+      ".failproofai-project/pk-immune-move:deny": 1,
+      ".failproofai-project/pk-matchup-brief:instruct": 21,
+      ".failproofai-project/pk-resisted-attack:deny": 1
+    },
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "replay_0": "/arcade/repo/runs/pokemon-policy/pokemon-policy-dev3-1111115356-003-1c10/replays/arcAgent1fe7cf48 - battle-gen9randombattle-4.html"
+  },
+  "run_dir": "/arcade/repo/runs/pokemon-policy/pokemon-policy-dev3-1111115356-003-1c10"
+}

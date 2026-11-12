@@ -1,0 +1,9 @@
+# frozen 2026-11-11T17:36:42Z — opponent: WindBot Rainbow; turn cap 30; model claude-sonnet-5-5
+ccca84198f09a2e8dfb946a6dca923579f58c4ab96a9078d6cd5ad4378cb1164  policies/lib/yugioh/cards.json
+6760b81571f43d5752d2da47e59eba967401e805fcbd4745df92e4eacacfcf92  policies/lib/yugioh/obs.mjs
+01b0bb0f1610d3e352f7d7ba72486a9a7d7fa9eac13256ea0a821903c5055716  policies/yugioh/duel-policies.mjs
+f4c56240c4cfc5703bb68248e34a311e6be3cb612fecaa56cd946707d0c4448e  arcade/games/yugioh/env.py
+443fad166621f610981461705529704e20330d4796bd9f2c41d386106ae2aebb  arcade/core/agent.py
+8939fccf4568837307ef9207e9cc4fea7d9df52e30fe9196b8aa9ee19ea392fb  arcade/core/rundir.py
+a0f555fb3dd0417a01df890ff0a2f56bcbc757ecd6ff7c09efe9118feb784bc0  third_party/windbot-bridge/LlmBridge.cs
+d78d4948205447504bd5539e5f49468a978fd3cc752bfda85ae2b45bff680575  third_party/windbot-bridge/windbot.patch

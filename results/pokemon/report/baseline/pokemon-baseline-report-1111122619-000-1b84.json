@@ -1,0 +1,50 @@
+{
+  "spec": {
+    "game": "pokemon",
+    "arm": "baseline",
+    "run_id": "pokemon-baseline-report-1111122619-000-1b84",
+    "seed": 70,
+    "split": "report",
+    "params": {}
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "d94c7c84-f3f5-46e2-856c-b2f3d2fe6856"
+    ],
+    "cost_usd_notional": 0.2634,
+    "turns": 23,
+    "tool_uses": 22,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 78.6
+  },
+  "metrics": {
+    "finished": true,
+    "win": true,
+    "turns": 21,
+    "own_fainted": 1,
+    "opp_fainted": 6,
+    "own_hp_left": 0.478,
+    "wasted_immune": 0,
+    "wasted_failed": 0,
+    "wasted": 0,
+    "invalid_choices": 0,
+    "decisions": 22,
+    "forfeited_at_cap": false,
+    "battle_tag": "battle-gen9randombattle-37"
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 0,
+    "decisions": {},
+    "policies_fired": {},
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "replay_0": "/arcade/repo/runs/pokemon-baseline/pokemon-baseline-report-1111122619-000-1b84/replays/arcAgentfbf49b7c - battle-gen9randombattle-37.html"
+  },
+  "run_dir": "/arcade/repo/runs/pokemon-baseline/pokemon-baseline-report-1111122619-000-1b84"
+}

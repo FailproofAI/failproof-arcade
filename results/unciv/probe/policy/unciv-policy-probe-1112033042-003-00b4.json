@@ -1,0 +1,73 @@
+{
+  "spec": {
+    "game": "unciv",
+    "arm": "policy",
+    "run_id": "unciv-policy-probe-1112033042-003-00b4",
+    "seed": 111,
+    "split": "probe",
+    "params": {}
+  },
+  "model": "claude-haiku-5-5",
+  "episode": {
+    "sessions": [
+      "027df1a4-142b-4927-9fe8-5570addbb815"
+    ],
+    "cost_usd_notional": 0.0933,
+    "turns": 144,
+    "tool_uses": 143,
+    "tool_denied": 17,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 253.1
+  },
+  "metrics": {
+    "turn": 60,
+    "alive": true,
+    "score": 273,
+    "rank": 1,
+    "ai_scores": {
+      "Greece": 219,
+      "Egypt": 232
+    },
+    "cities": 3,
+    "population": 12,
+    "techs": 13,
+    "military": 291,
+    "production": 19,
+    "happiness": -1,
+    "gold": -50,
+    "policies": 5,
+    "units_lost": 0,
+    "cities_lost": 0,
+    "tiles_explored": 121,
+    "turns_played": 60,
+    "order_errors": 20,
+    "engine_broken": null,
+    "idle_city_turns": 2,
+    "no_research_turns": 0,
+    "unspent_policy_turns": 1,
+    "threatened_ungarrisoned_turns": 0,
+    "idle_unit_turns": 50,
+    "unhappy_turns": 24,
+    "mistakes_per_turn": 0.05
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 271,
+    "decisions": {
+      "allow": 254,
+      "deny": 17
+    },
+    "policies_fired": {
+      ".failproofai-project/civ-wasted-turn:deny": 12,
+      ".failproofai-project/civ-civilian-danger:deny": 3,
+      ".failproofai-project/civ-city-threat:deny": 2
+    },
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "saves": "/arcade/repo/runs/unciv-policy/unciv-policy-probe-1112033042-003-00b4/saves"
+  },
+  "run_dir": "/arcade/repo/runs/unciv-policy/unciv-policy-probe-1112033042-003-00b4"
+}

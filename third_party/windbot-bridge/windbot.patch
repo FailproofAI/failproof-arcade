@@ -1,0 +1,170 @@
+diff --git a/ExecutorBase/Game/GameAI.cs b/ExecutorBase/Game/GameAI.cs
+index b181b35..fb19e4a 100644
+--- a/ExecutorBase/Game/GameAI.cs
++++ b/ExecutorBase/Game/GameAI.cs
+@@ -37,6 +37,8 @@ namespace WindBot.Game
+             _activatedCards = new Dictionary<int, int>();
+         }
+ 
++        public void BridgeSurrender() { _surrender(); } // failproof-arcade: turn cap
++
+         private void CheckSurrender()
+         {
+             foreach (CardExecutor exec in Executor.Executors)
+@@ -227,6 +229,7 @@ namespace WindBot.Game
+         /// <returns>A new BattlePhaseAction containing the action to do.</returns>
+         public BattlePhaseAction OnSelectBattleCmd(BattlePhase battle)
+         {
++            if (LlmBridge.Enabled) return LlmBridge.Battle(this, battle); // failproof-arcade
+             foreach (CardExecutor exec in Executor.Executors)
+             {
+                 if (exec.Type == ExecutorType.GoToMainPhase2 && battle.CanMainPhaseTwo && exec.Func()) // check if should enter main phase 2 directly
+@@ -310,6 +313,7 @@ namespace WindBot.Game
+         /// <returns>A new list containing the selected cards.</returns>
+         public IList<ClientCard> OnSelectCard(IList<ClientCard> cards, int min, int max, long hint, bool cancelable)
+         {
++            if (LlmBridge.Enabled) return LlmBridge.SelectCards(this, "select_card", cards, min, max, hint, cancelable); // failproof-arcade
+             // Check for the executor.
+             IList<ClientCard> result = Executor.OnSelectCard(cards, min, max, hint, cancelable);
+             if (result != null)
+@@ -390,6 +394,7 @@ namespace WindBot.Game
+         /// <returns>Index of the activated card or -1.</returns>
+         public int OnSelectChain(IList<ClientCard> cards, IList<long> descs, bool forced, int timing = -1)
+         {
++            if (LlmBridge.Enabled) return LlmBridge.Chain(this, cards, descs, forced); // failproof-arcade
+             Executor.OnSelectChain(cards);
+             foreach (CardExecutor exec in Executor.Executors)
+             {
+@@ -461,6 +466,7 @@ namespace WindBot.Game
+         /// <returns>True for yes, false for no.</returns>
+         public bool OnSelectEffectYn(ClientCard card, long desc)
+         {
++            if (LlmBridge.Enabled) return LlmBridge.EffectYn(this, card, desc); // failproof-arcade
+             foreach (CardExecutor exec in Executor.Executors)
+             {
+                 if (ShouldExecute(exec, card, ExecutorType.Activate, desc))
+@@ -476,6 +482,7 @@ namespace WindBot.Game
+         /// <returns>A new MainPhaseAction containing the action to do.</returns>
+         public MainPhaseAction OnSelectIdleCmd(MainPhase main)
+         {
++            if (LlmBridge.Enabled) return LlmBridge.Idle(this, main); // failproof-arcade
+             CheckSurrender();
+             foreach (CardExecutor exec in Executor.Executors)
+             {
+@@ -560,6 +567,7 @@ namespace WindBot.Game
+         /// <returns>Index of the selected option.</returns>
+         public int OnSelectOption(IList<long> options)
+         {
++            if (LlmBridge.Enabled) return LlmBridge.Option(this, options); // failproof-arcade
+             int result = Executor.OnSelectOption(options);
+             if (result != -1)
+                 return result;
+@@ -595,6 +603,7 @@ namespace WindBot.Game
+         /// <returns>Selected position.</returns>
+         public CardPosition OnSelectPosition(int cardId, IList<CardPosition> positions)
+         {
++            if (LlmBridge.Enabled) return LlmBridge.Position(this, cardId, positions); // failproof-arcade
+             CardPosition selector_selected = GetSelectedPosition();
+ 
+             CardPosition executor_selected = Executor.OnSelectPosition(cardId, positions);
+@@ -785,6 +794,7 @@ namespace WindBot.Game
+         /// <returns>A new list containing the tributed cards.</returns>
+         public IList<ClientCard> OnSelectTribute(IList<ClientCard> cards, int min, int max, long hint, bool cancelable)
+         {
++            if (LlmBridge.Enabled) return LlmBridge.SelectCards(this, "tribute", cards, min, max, hint, cancelable); // failproof-arcade
+             IList<ClientCard> selected = Executor.OnSelectCard(cards, min, max, hint, cancelable);
+             if (selected != null)
+             {
+@@ -811,6 +821,7 @@ namespace WindBot.Game
+         /// <returns>True for yes, false for no.</returns>
+         public bool OnSelectYesNo(long desc)
+         {
++            if (LlmBridge.Enabled) return LlmBridge.YesNo(this, desc); // failproof-arcade
+             if (m_yesno != -1)
+                 return m_yesno > 0;
+             return Executor.OnSelectYesNo(desc);
+diff --git a/Game/GameBehavior.cs b/Game/GameBehavior.cs
+index 3a1b4b6..4b296a5 100644
+--- a/Game/GameBehavior.cs
++++ b/Game/GameBehavior.cs
+@@ -93,6 +93,11 @@ namespace WindBot.Game
+                 _lastMessage = msg;
+                 return;
+             }
++            if ((byte)id == 0x30) // failproof-arcade: STOC_NEW_REPLAY carries the replay bytes (0x17 is only the prompt)
++            {
++                OnReplay(packet);
++                return;
++            }
+             if (_packets.ContainsKey(id))
+                 _packets[id](packet);
+         }
+@@ -106,7 +111,7 @@ namespace WindBot.Game
+             _packets.Add(StocMessage.SelectHand, OnSelectHand);
+             _packets.Add(StocMessage.SelectTp, OnSelectTp);
+             _packets.Add(StocMessage.TimeLimit, OnTimeLimit);
+-            _packets.Add(StocMessage.Replay, OnReplay);
++            // failproof-arcade: StocMessage.Replay (0x17) is only the "open replay" prompt; bytes come in 0x30.
+             _packets.Add(StocMessage.DuelEnd, OnDuelEnd);
+             _packets.Add(StocMessage.Chat, OnChat);
+             _packets.Add(StocMessage.ChangeSide, OnChangeSide);
+@@ -322,7 +327,15 @@ namespace WindBot.Game
+ 
+         private void OnReplay(BinaryReader packet)
+         {
+-            /*byte[] replay =*/ packet.ReadToEnd();
++            byte[] replay = packet.ReadToEnd();
++            string rdir = Environment.GetEnvironmentVariable("WINDBOT_REPLAY_DIR"); // failproof-arcade
++            if (!string.IsNullOrEmpty(rdir) && replay.Length > 0)
++            {
++                Directory.CreateDirectory(rdir);
++                string rpath = Path.Combine(rdir, (Environment.GetEnvironmentVariable("WINDBOT_REPLAY_NAME") ?? "duel") + ".yrpX");
++                File.WriteAllBytes(rpath, replay);
++                if (LlmBridge.Enabled) LlmBridge.Event("replay", new System.Text.Json.Nodes.JsonObject { ["path"] = rpath, ["bytes"] = replay.Length });
++            }
+ 
+             /*
+             const string directory = "Replays";
+@@ -463,6 +476,7 @@ namespace WindBot.Game
+             string otherName = _room.Position == 0 ? _room.Names[1] : _room.Names[0];
+             string textResult = (result == 2 ? "Draw" : result == 0 ? "Win" : "Lose");
+             Logger.DebugWriteLine("Duel finished against " + otherName + ", result: " + textResult);
++            if (LlmBridge.Enabled) LlmBridge.Event("win", new System.Text.Json.Nodes.JsonObject { ["result"] = textResult, ["reason"] = (int)packet.ReadByte(), ["state"] = LlmBridge.State(_duel) }); // failproof-arcade
+         }
+ 
+         private void OnDraw(BinaryReader packet)
+@@ -640,6 +654,7 @@ namespace WindBot.Game
+             _duel.Turn++;
+             _duel.Player = GetLocalPlayer(packet.ReadByte());
+             _ai.OnNewTurn();
++            if (LlmBridge.Enabled) LlmBridge.Event("turn", new System.Text.Json.Nodes.JsonObject { ["state"] = LlmBridge.State(_duel) }); // failproof-arcade
+         }
+ 
+         private void OnNewPhase(BinaryReader packet)
+diff --git a/Game/GameClient.cs b/Game/GameClient.cs
+index 22dff2b..fcba262 100644
+--- a/Game/GameClient.cs
++++ b/Game/GameClient.cs
+@@ -108,6 +108,10 @@ namespace WindBot.Game
+             packet.Write((uint)(CreateGame.duelFlags & 0xFFFFFFFF));
+             packet.Write(CreateGame.forb);
+             packet.Write(CreateGame.extraRules);
++            // failproof-arcade: Multirole's HostInfo carries DeckLimits (main/extra/side min,max as u16)
++            // after extraRules; without them the CREATE_GAME body is short and is rejected as a
++            // version mismatch. Values are EDOPro's defaults.
++            foreach (ushort lim in new ushort[] { 40, 60, 0, 15, 0, 15 }) packet.Write(lim);
+             packet.Write(padding2);
+             // name
+             packet.WriteUnicode("", 20); // UNUSED
+diff --git a/net8/ExecutorBase.csproj b/net8/ExecutorBase.csproj
+index cafd898..cf5100c 100644
+--- a/net8/ExecutorBase.csproj
++++ b/net8/ExecutorBase.csproj
+@@ -13,6 +13,7 @@
+   </ItemGroup>
+   <ItemGroup>
+     <Compile Include="../ExecutorBase/Game\AI\AIUtil.cs" />
++    <Compile Include="../ExecutorBase/Game\LlmBridge.cs" />
+     <Compile Include="../ExecutorBase/Game\AI\CardContainer.cs" />
+     <Compile Include="../ExecutorBase/Game\AI\CardExecutor.cs" />
+     <Compile Include="../ExecutorBase/Game\AI\CardExtension.cs" />

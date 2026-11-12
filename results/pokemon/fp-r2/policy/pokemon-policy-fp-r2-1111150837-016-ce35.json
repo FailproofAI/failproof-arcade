@@ -1,0 +1,60 @@
+{
+  "spec": {
+    "game": "pokemon",
+    "arm": "policy",
+    "run_id": "pokemon-policy-fp-r2-1111150837-016-ce35",
+    "seed": 16,
+    "split": "fp-r2",
+    "params": {
+      "opponent": "foulplay",
+      "fp_ms": "1"
+    }
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "4e266fe6-498c-486c-abbb-2ee16c73dc3a"
+    ],
+    "cost_usd_notional": 0.6553,
+    "turns": 42,
+    "tool_uses": 41,
+    "tool_denied": 2,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 147.7
+  },
+  "metrics": {
+    "finished": true,
+    "win": true,
+    "turns": 37,
+    "own_fainted": 2,
+    "opp_fainted": 6,
+    "own_hp_left": 0.35,
+    "wasted_immune": 0,
+    "wasted_failed": 0,
+    "wasted": 0,
+    "invalid_choices": 0,
+    "decisions": 39,
+    "forfeited_at_cap": false,
+    "battle_tag": "battle-gen9randombattle-17"
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 84,
+    "decisions": {
+      "allow": 43,
+      "instruct": 39,
+      "deny": 2
+    },
+    "policies_fired": {
+      ".failproofai-project/pk-matchup-brief:instruct": 39,
+      ".failproofai-project/pk-switch-into-ko:deny": 2
+    },
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "replay_0": "/arcade/repo/runs/pokemon-policy/pokemon-policy-fp-r2-1111150837-016-ce35/replays/arcAgent4028f30a - battle-gen9randombattle-17.html"
+  },
+  "run_dir": "/arcade/repo/runs/pokemon-policy/pokemon-policy-fp-r2-1111150837-016-ce35"
+}

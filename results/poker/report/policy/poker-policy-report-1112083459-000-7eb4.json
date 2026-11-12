@@ -1,0 +1,65 @@
+{
+  "spec": {
+    "game": "poker",
+    "arm": "policy",
+    "run_id": "poker-policy-report-1112083459-000-7eb4",
+    "seed": 2160,
+    "split": "report",
+    "params": {
+      "hands": "50"
+    }
+  },
+  "model": "claude-haiku-5-5",
+  "episode": {
+    "sessions": [
+      "2a4d03ea-d53d-4bd7-b734-285a8327a6f2"
+    ],
+    "cost_usd_notional": 0.0219,
+    "turns": 90,
+    "tool_uses": 89,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 132.4
+  },
+  "metrics": {
+    "decisions": 44,
+    "invalid_actions": 0,
+    "fold_when_free": 0,
+    "call_without_odds": 0,
+    "folded_strong": 0,
+    "oversized_raise": 0,
+    "undersized_raise": 0,
+    "allin_preflop": 0,
+    "raises": 11,
+    "calls": 18,
+    "folds": 2,
+    "checks": 13,
+    "hands_played": 12,
+    "net_chips": -2000,
+    "net_bb": -100.0,
+    "bb_per_100": -833.33,
+    "done_reason": "bust",
+    "busted": true,
+    "deck_seed": 2080,
+    "swap": 0
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 182,
+    "decisions": {
+      "allow": 95,
+      "instruct": 87
+    },
+    "policies_fired": {
+      ".failproofai-project/poker-facts:instruct": 87
+    },
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "decisions": "/arcade/repo/runs/poker-policy/poker-policy-report-1112083459-000-7eb4/decisions.jsonl",
+    "pokerth_log": "/arcade/repo/runs/poker-policy/poker-policy-report-1112083459-000-7eb4/pokerth.log"
+  },
+  "run_dir": "/arcade/repo/runs/poker-policy/poker-policy-report-1112083459-000-7eb4"
+}

@@ -1,0 +1,55 @@
+{
+  "spec": {
+    "game": "pokemon",
+    "arm": "policy",
+    "run_id": "pokemon-policy-dev3-1111115528-006-6cf3",
+    "seed": 6,
+    "split": "dev3",
+    "params": {}
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "6ac367d0-4c10-446c-8bc6-2ca6d9cdfbf6"
+    ],
+    "cost_usd_notional": 0.2917,
+    "turns": 25,
+    "tool_uses": 24,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 87.5
+  },
+  "metrics": {
+    "finished": true,
+    "win": true,
+    "turns": 19,
+    "own_fainted": 5,
+    "opp_fainted": 6,
+    "own_hp_left": 0.167,
+    "wasted_immune": 0,
+    "wasted_failed": 0,
+    "wasted": 0,
+    "invalid_choices": 0,
+    "decisions": 24,
+    "forfeited_at_cap": false,
+    "battle_tag": "battle-gen9randombattle-7"
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 52,
+    "decisions": {
+      "instruct": 23,
+      "allow": 29
+    },
+    "policies_fired": {
+      ".failproofai-project/pk-matchup-brief:instruct": 23
+    },
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "replay_0": "/arcade/repo/runs/pokemon-policy/pokemon-policy-dev3-1111115528-006-6cf3/replays/arcAgentf167ba1e - battle-gen9randombattle-7.html"
+  },
+  "run_dir": "/arcade/repo/runs/pokemon-policy/pokemon-policy-dev3-1111115528-006-6cf3"
+}

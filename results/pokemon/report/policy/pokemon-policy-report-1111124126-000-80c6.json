@@ -1,0 +1,55 @@
+{
+  "spec": {
+    "game": "pokemon",
+    "arm": "policy",
+    "run_id": "pokemon-policy-report-1111124126-000-80c6",
+    "seed": 100,
+    "split": "report",
+    "params": {}
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "83f1c4ff-59fb-4780-9944-e8c11a726317"
+    ],
+    "cost_usd_notional": 0.2045,
+    "turns": 19,
+    "tool_uses": 18,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 80.3
+  },
+  "metrics": {
+    "finished": true,
+    "win": false,
+    "turns": 13,
+    "own_fainted": 6,
+    "opp_fainted": 2,
+    "own_hp_left": 0.0,
+    "wasted_immune": 0,
+    "wasted_failed": 0,
+    "wasted": 0,
+    "invalid_choices": 0,
+    "decisions": 18,
+    "forfeited_at_cap": false,
+    "battle_tag": "battle-gen9randombattle-58"
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 40,
+    "decisions": {
+      "allow": 23,
+      "instruct": 17
+    },
+    "policies_fired": {
+      ".failproofai-project/pk-matchup-brief:instruct": 17
+    },
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "replay_0": "/arcade/repo/runs/pokemon-policy/pokemon-policy-report-1111124126-000-80c6/replays/arcAgent9bfa08ac - battle-gen9randombattle-58.html"
+  },
+  "run_dir": "/arcade/repo/runs/pokemon-policy/pokemon-policy-report-1111124126-000-80c6"
+}

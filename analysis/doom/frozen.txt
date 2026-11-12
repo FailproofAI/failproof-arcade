@@ -1,0 +1,7 @@
+# frozen 2026-11-11T12:20:28Z — report runs must match these hashes
+0cf3501b9dd6f9ce2ff731df26351a9c95c83e084a7526eaaed6f360000c0e07  arcade/games/doom/env.py
+711cfaa302323b390ae12b1f3328689ffb0b7ed40108b2361b0b0ba3c9e68efb  policies/doom/doom-policies.mjs
+8f95dd6ccc805188dff2d0ddb8154a028e7b902cc00759354883e4ac1db782df  policies/lib/doom/obs.mjs
+# pack digest (as run): dd2aecdf638bd5432714e4c45b9e3d1a752e239161aa60580576520f6b1fd3fa
+# 2026-11-12: two header comments in doom-policies.mjs were reworded for publication. No code changed.
+#   as run, policies/doom/doom-policies.mjs hashed ecf208fb9bab7091a97cdfd87aba8f334ee80117eaff4c6ac192c1b7bc624e50; the hash above is the published file.

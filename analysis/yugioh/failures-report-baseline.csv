@@ -1,0 +1,9 @@
+failure_type,count,duels_scored,example_run_ids
+skipped_main_phase_2,50,40,yugioh-baseline-report-1111173735-002-df88 yugioh-baseline-report-1111173739-003-b2f3 yugioh-baseline-report-1111174018-004-aaf9
+ended_turn_with_activations_available,47,40,yugioh-baseline-report-1111173657-000-6d20 yugioh-baseline-report-1111173739-003-b2f3 yugioh-baseline-report-1111174018-004-aaf9
+skipped_battle_phase,43,40,yugioh-baseline-report-1111173657-000-6d20 yugioh-baseline-report-1111173657-001-f235 yugioh-baseline-report-1111174021-005-6469
+ended_turn_with_extra_deck_summon_available,38,40,yugioh-baseline-report-1111173739-003-b2f3 yugioh-baseline-report-1111174018-004-aaf9 yugioh-baseline-report-1111174150-007-143d
+ended_turn_with_normal_summon_unused,19,40,yugioh-baseline-report-1111173739-003-b2f3 yugioh-baseline-report-1111174018-004-aaf9 yugioh-baseline-report-1111174551-011-fa5b
+skipped_winnable_battle,8,40,yugioh-baseline-report-1111174352-009-07b9 yugioh-baseline-report-1111174833-015-26f8 yugioh-baseline-report-1111175033-017-1eda
+invalid_choice,7,40,yugioh-baseline-report-1111174314-008-5bbd yugioh-baseline-report-1111174738-013-942e yugioh-baseline-report-1111175836-027-a104
+missed_lethal,1,40,yugioh-baseline-report-1111174833-015-26f8

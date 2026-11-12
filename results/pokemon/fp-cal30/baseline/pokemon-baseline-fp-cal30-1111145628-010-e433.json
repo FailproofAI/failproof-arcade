@@ -1,0 +1,53 @@
+{
+  "spec": {
+    "game": "pokemon",
+    "arm": "baseline",
+    "run_id": "pokemon-baseline-fp-cal30-1111145628-010-e433",
+    "seed": 10,
+    "split": "fp-cal30",
+    "params": {
+      "opponent": "foulplay",
+      "fp_ms": "30"
+    }
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "22b1d068-be78-4fb4-ad28-5037fb9aae0d"
+    ],
+    "cost_usd_notional": 0.3169,
+    "turns": 26,
+    "tool_uses": 25,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 65.5
+  },
+  "metrics": {
+    "finished": true,
+    "win": false,
+    "turns": 20,
+    "own_fainted": 6,
+    "opp_fainted": 5,
+    "own_hp_left": 0.0,
+    "wasted_immune": 0,
+    "wasted_failed": 0,
+    "wasted": 0,
+    "invalid_choices": 0,
+    "decisions": 25,
+    "forfeited_at_cap": false,
+    "battle_tag": "battle-gen9randombattle-11"
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 0,
+    "decisions": {},
+    "policies_fired": {},
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "replay_0": "/arcade/repo/runs/pokemon-baseline/pokemon-baseline-fp-cal30-1111145628-010-e433/replays/arcAgente85b2cbb - battle-gen9randombattle-11.html"
+  },
+  "run_dir": "/arcade/repo/runs/pokemon-baseline/pokemon-baseline-fp-cal30-1111145628-010-e433"
+}

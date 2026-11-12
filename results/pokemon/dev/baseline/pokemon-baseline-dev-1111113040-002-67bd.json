@@ -1,0 +1,50 @@
+{
+  "spec": {
+    "game": "pokemon",
+    "arm": "baseline",
+    "run_id": "pokemon-baseline-dev-1111113040-002-67bd",
+    "seed": 2,
+    "split": "dev",
+    "params": {}
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "f5a34205-ae41-4553-bf8e-1a7f80317365"
+    ],
+    "cost_usd_notional": 0.2495,
+    "turns": 23,
+    "tool_uses": 22,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 69.1
+  },
+  "metrics": {
+    "finished": true,
+    "win": true,
+    "turns": 19,
+    "own_fainted": 3,
+    "opp_fainted": 6,
+    "own_hp_left": 0.257,
+    "wasted_immune": 0,
+    "wasted_failed": 1,
+    "wasted": 1,
+    "invalid_choices": 0,
+    "decisions": 22,
+    "forfeited_at_cap": false,
+    "battle_tag": "battle-gen9randombattle-3"
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 0,
+    "decisions": {},
+    "policies_fired": {},
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "replay_0": "/arcade/repo/runs/pokemon-baseline/pokemon-baseline-dev-1111113040-002-67bd/replays/arcAgent6786700d - battle-gen9randombattle-3.html"
+  },
+  "run_dir": "/arcade/repo/runs/pokemon-baseline/pokemon-baseline-dev-1111113040-002-67bd"
+}

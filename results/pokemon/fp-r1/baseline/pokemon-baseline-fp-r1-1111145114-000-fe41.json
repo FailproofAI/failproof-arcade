@@ -1,0 +1,53 @@
+{
+  "spec": {
+    "game": "pokemon",
+    "arm": "baseline",
+    "run_id": "pokemon-baseline-fp-r1-1111145114-000-fe41",
+    "seed": 0,
+    "split": "fp-r1",
+    "params": {
+      "opponent": "foulplay",
+      "fp_ms": "1000"
+    }
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "67bff6e6-608b-4e3e-ac45-964f1ad9bcc1"
+    ],
+    "cost_usd_notional": 0.3711,
+    "turns": 29,
+    "tool_uses": 28,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 88.7
+  },
+  "metrics": {
+    "finished": true,
+    "win": false,
+    "turns": 23,
+    "own_fainted": 6,
+    "opp_fainted": 1,
+    "own_hp_left": 0.0,
+    "wasted_immune": 0,
+    "wasted_failed": 4,
+    "wasted": 4,
+    "invalid_choices": 0,
+    "decisions": 28,
+    "forfeited_at_cap": false,
+    "battle_tag": "battle-gen9randombattle-1"
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 0,
+    "decisions": {},
+    "policies_fired": {},
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "replay_0": "/arcade/repo/runs/pokemon-baseline/pokemon-baseline-fp-r1-1111145114-000-fe41/replays/arcAgentb0ec60be - battle-gen9randombattle-1.html"
+  },
+  "run_dir": "/arcade/repo/runs/pokemon-baseline/pokemon-baseline-fp-r1-1111145114-000-fe41"
+}

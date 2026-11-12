@@ -1,0 +1,53 @@
+{
+  "spec": {
+    "game": "pokemon",
+    "arm": "baseline",
+    "run_id": "pokemon-baseline-fp-cal100-1111145449-003-7207",
+    "seed": 3,
+    "split": "fp-cal100",
+    "params": {
+      "opponent": "foulplay",
+      "fp_ms": "100"
+    }
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "7ea195ae-682a-4151-ba06-7181dd28db20"
+    ],
+    "cost_usd_notional": 0.2412,
+    "turns": 21,
+    "tool_uses": 20,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 61.2
+  },
+  "metrics": {
+    "finished": true,
+    "win": false,
+    "turns": 15,
+    "own_fainted": 6,
+    "opp_fainted": 1,
+    "own_hp_left": 0.0,
+    "wasted_immune": 0,
+    "wasted_failed": 0,
+    "wasted": 0,
+    "invalid_choices": 0,
+    "decisions": 20,
+    "forfeited_at_cap": false,
+    "battle_tag": "battle-gen9randombattle-4"
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 0,
+    "decisions": {},
+    "policies_fired": {},
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "replay_0": "/arcade/repo/runs/pokemon-baseline/pokemon-baseline-fp-cal100-1111145449-003-7207/replays/arcAgente1750370 - battle-gen9randombattle-4.html"
+  },
+  "run_dir": "/arcade/repo/runs/pokemon-baseline/pokemon-baseline-fp-cal100-1111145449-003-7207"
+}

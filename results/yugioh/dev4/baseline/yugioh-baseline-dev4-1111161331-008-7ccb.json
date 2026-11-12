@@ -1,0 +1,57 @@
+{
+  "spec": {
+    "game": "yugioh",
+    "arm": "baseline",
+    "run_id": "yugioh-baseline-dev4-1111161331-008-7ccb",
+    "seed": 8,
+    "split": "dev4",
+    "params": {}
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "27066c84-ffff-4901-8dc2-5f41f3bf1a6d"
+    ],
+    "cost_usd_notional": 0.8943,
+    "turns": 92,
+    "tool_uses": 91,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 139.4
+  },
+  "metrics": {
+    "decisions": 84,
+    "invalid_choices": 1,
+    "skipped_normal_summon": 0,
+    "missed_lethal": 0,
+    "ended_main_with_options": 3,
+    "chains_declined": 19,
+    "chains_taken": 0,
+    "surrendered_at_cap": false,
+    "outcome": "win",
+    "win": true,
+    "turns": 17,
+    "my_lp": 6100,
+    "opp_lp": 0,
+    "lp_dealt": 8000,
+    "lp_taken": 1900,
+    "my_gy_monsters": 6,
+    "cards_left_in_hand": 6,
+    "went_first": true,
+    "duel_wall_s": 141.4
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 0,
+    "decisions": {},
+    "policies_fired": {},
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "decisions": "/arcade/repo/runs/yugioh-baseline/yugioh-baseline-dev4-1111161331-008-7ccb/decisions.jsonl",
+    "replay": "/arcade/repo/runs/yugioh-baseline/yugioh-baseline-dev4-1111161331-008-7ccb/replay/yugioh-baseline-dev4-1111161331-008-7ccb.yrpX"
+  },
+  "run_dir": "/arcade/repo/runs/yugioh-baseline/yugioh-baseline-dev4-1111161331-008-7ccb"
+}

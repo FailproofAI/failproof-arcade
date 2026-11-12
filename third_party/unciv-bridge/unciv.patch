@@ -1,0 +1,477 @@
+diff --git a/core/src/com/unciv/arcade/ArcadeBridge.kt b/core/src/com/unciv/arcade/ArcadeBridge.kt
+new file mode 100644
+index 0000000..167b0d2
+--- /dev/null
++++ b/core/src/com/unciv/arcade/ArcadeBridge.kt
+@@ -0,0 +1,391 @@
++package com.unciv.arcade
++
++// failproof-arcade bridge: lets an external agent play ONE civilization of a headless Unciv
++// game over a localhost JSON-lines socket. Everything the agent sees is what that civ's
++// player could see in the normal UI (own empire, visible tiles/units, the game's own battle
++// preview and city-site suggestion); AI civs are the stock Unciv AI.
++
++import com.badlogic.gdx.utils.JsonReader
++import com.badlogic.gdx.utils.JsonValue
++import com.unciv.Constants
++import com.unciv.UncivGame
++import com.unciv.logic.GameInfo
++import com.unciv.logic.GameStarter
++import com.unciv.logic.automation.unit.CityLocationTileRanker
++import com.unciv.logic.battle.Battle
++import com.unciv.logic.battle.BattleDamage
++import com.unciv.logic.battle.CityCombatant
++import com.unciv.logic.battle.ICombatant
++import com.unciv.logic.battle.MapUnitCombatant
++import com.unciv.logic.battle.TargetHelper
++import com.unciv.logic.city.City
++import com.unciv.logic.civilization.Civilization
++import com.unciv.logic.civilization.PlayerType
++import com.unciv.logic.files.UncivFiles
++import com.unciv.logic.map.MapParameters
++import com.unciv.logic.map.MapShape
++import com.unciv.logic.map.MapSize
++import com.unciv.logic.map.MapType
++import com.unciv.logic.map.mapunit.MapUnit
++import com.unciv.logic.map.mapunit.actions.UnitActions
++import com.unciv.logic.map.tile.Tile
++import com.unciv.models.UnitActionType
++import com.unciv.models.metadata.BaseRuleset
++import com.unciv.models.metadata.GameParameters
++import com.unciv.models.metadata.GameSettings
++import com.unciv.models.metadata.GameSetupInfo
++import com.unciv.models.metadata.Player
++import com.unciv.models.ruleset.RulesetCache
++import com.unciv.models.ruleset.Speed
++import com.unciv.models.skins.SkinCache
++import com.unciv.models.tilesets.TileSetCache
++import com.unciv.ui.screens.victoryscreen.RankingType
++import com.unciv.view.GameView
++import java.io.BufferedReader
++import java.io.File
++import java.io.InputStreamReader
++import java.io.PrintWriter
++import java.net.InetAddress
++import java.net.ServerSocket
++
++object ArcadeBridge {
++    lateinit var game: GameInfo
++    lateinit var me: Civilization
++    var maxTurns = 100
++    var saveDir: File? = null
++    private val goals = HashMap<Int, Pair<Int, Int>>()          // unitId -> move destination (persists across turns)
++    private val consumed = HashSet<Int>()                        // units spent by our own actions (founded a city, upgraded)
++    private var knownUnits = HashMap<Int, String>()
++    private val ownedCities = HashSet<String>()
++    private var unitsLost = 0
++    private var citiesLost = 0
++    private var seenNotifications = 0
++
++    fun run(args: Array<String>) {
++        val a = args.toList().chunked(2).associate { it[0].removePrefix("--") to it.getOrElse(1) { "" } }
++        val port = a["port"]!!.toInt()
++        val seed = a["seed"]!!.toLong()
++        maxTurns = (a["turns"] ?: "100").toInt()
++        saveDir = a["save-dir"]?.let { File(it).apply { mkdirs() } }
++        val difficulty = a["difficulty"] ?: "Prince"
++
++        val g = UncivGame(true)
++        UncivGame.Current = g
++        g.settings = GameSettings().apply { showTutorials = false; turnsBetweenAutosaves = 100000; automatedUnitsMoveOnTurnStart = true }
++        RulesetCache.loadRulesets(true)
++        TileSetCache.loadTileSetConfigs(true)
++        SkinCache.loadSkinConfigs(true)
++        val ruleset = RulesetCache[BaseRuleset.Civ_V_GnK.fullName]!!
++
++        val params = GameParameters().apply {
++            this.difficulty = difficulty
++            numberOfCityStates = 2
++            speed = Speed.DEFAULT
++            noBarbarians = false
++            players = arrayListOf(
++                Player(ruleset.nations[a["nation"] ?: "Rome"]!!, PlayerType.Human),
++                Player(ruleset.nations[a["ai1"] ?: "Greece"]!!, PlayerType.AI),
++                Player(ruleset.nations[a["ai2"] ?: "Egypt"]!!, PlayerType.AI),
++            )
++            shufflePlayerOrder = false
++        }
++        val mp = MapParameters().apply {
++            mapSize = MapSize.Tiny; shape = MapShape.hexagonal; type = MapType.pangaea
++            this.seed = seed; noRuins = false
++        }
++        game = GameStarter.startNewGame(GameSetupInfo(params, mp))
++        g.gameInfo = game
++        me = game.civilizations.first { it.isHuman() }
++        snapshotOwnership()
++        save()
++
++        val server = ServerSocket(port, 1, InetAddress.getLoopbackAddress())
++        System.err.println("ARCADE_BRIDGE_READY $port")
++        val sock = server.accept()
++        val inp = BufferedReader(InputStreamReader(sock.getInputStream()))
++        val out = PrintWriter(sock.getOutputStream(), true)
++        while (true) {
++            val line = inp.readLine() ?: break
++            val reply = try { handle(JsonReader().parse(line)) } catch (e: Throwable) { e.printStackTrace()
++                obj("error" to s(e.toString() + " @ " + (e.stackTrace.firstOrNull()?.toString() ?: "")))
++            }
++            out.println(reply)
++            if (line.contains("\"quit\"")) break
++        }
++        sock.close(); server.close()
++    }
++
++    private fun handle(cmd: JsonValue): String = when (cmd.getString("cmd")) {
++        "state" -> state()
++        "act" -> act(cmd.get("actions"))
++        "end_turn" -> endTurn()
++        "metrics" -> metrics()
++        "quit" -> obj("ok" to "true")
++        else -> obj("error" to s("unknown cmd"))
++    }
++
++    // ------------------------------------------------------------------ helpers
++    private fun s(v: String?) = if (v == null) "null" else "\"" + v.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n") + "\""
++    private fun obj(vararg kv: Pair<String, String>) = kv.joinToString(",", "{", "}") { s(it.first) + ":" + it.second }
++    private fun arr(items: Iterable<String>) = items.joinToString(",", "[", "]")
++    private fun pos(t: Tile) = arr(listOf(t.position.x.toString(), t.position.y.toString()))
++    private fun tileAt(x: Int, y: Int): Tile? = try { game.tileMap[x, y] } catch (e: Throwable) { null }
++    private fun unitById(id: Int) = me.units.getCivUnits().firstOrNull { it.id == id }
++    private fun cityByName(n: String) = me.cities.firstOrNull { it.name.equals(n, true) }
++
++    private fun combatant(t: Tile, forMe: Boolean): ICombatant? {
++        if (t.isCityCenter() && t.getOwner() != null && (t.getOwner() == me) == forMe) return CityCombatant(t.getCity()!!)
++        val u = t.militaryUnit ?: t.civilianUnit ?: return null
++        return if ((u.civ == me) == forMe) MapUnitCombatant(u) else null
++    }
++
++    private fun snapshotOwnership() {
++        knownUnits = HashMap(me.units.getCivUnits().associate { it.id to it.baseUnit.name })
++        ownedCities.clear(); ownedCities.addAll(me.cities.map { it.name })
++    }
++
++    private fun tileDesc(t: Tile): String {
++        val parts = mutableListOf(t.baseTerrain)
++        parts.addAll(t.terrainFeatures)
++        if (t.resource != null) parts.add("res:" + t.resource)
++        if (t.improvement != null) parts.add("imp:" + t.improvement)
++        if (t.isCityCenter()) parts.add("city:" + t.getCity()!!.name)
++        t.getOwner()?.let { if (it != me) parts.add("owner:" + it.civName) }
++        return parts.joinToString(" ")
++    }
++
++    private fun foreignUnit(u: MapUnit) = obj(
++        "owner" to s(u.civ.civName), "type" to s(u.baseUnit.name), "pos" to pos(u.getTile()), "hp" to u.health.toString(),
++        "strength" to u.baseUnit.strength.toString(), "ranged" to u.baseUnit.rangedStrength.toString(),
++        "at_war" to (u.civ.isBarbarian || me.isAtWarWith(u.civ)).toString())
++
++    // ------------------------------------------------------------------ observation
++    private fun state(): String {
++        val visible = me.viewableTiles
++        val enemies = visible.flatMap { it.getUnits().toList() }.filter { it.civ != me }
++        val cities = me.cities.map { c -> cityState(c, enemies) }
++        val units = me.units.getCivUnits().map { u -> unitState(u) }.toList()
++        val foreignCities = visible.filter { it.isCityCenter() && it.getOwner() != me }.map { t ->
++            val c = t.getCity()!!
++            obj("owner" to s(c.civ.civName), "name" to s(c.name), "pos" to pos(t), "pop" to c.population.population.toString(),
++                "hp" to c.health.toString(), "at_war" to me.isAtWarWith(c.civ).toString())
++        }
++        val tech = me.tech
++        val researchable = game.ruleset.technologies.values.filter { tech.canBeResearched(it.name) }.sortedBy { it.cost }
++            .map { obj("name" to s(it.name), "turns" to s(tech.turnsToTech(it.name))) }
++        val adoptable = if (me.policies.canAdoptPolicy()) game.ruleset.policies.values.filter { me.policies.isAdoptable(it) }.map { s(it.name) } else emptyList()
++        val newNotes = me.notifications.drop(0).map { it.text }
++        val st = me.stats.statsForNextTurn
++        return obj(
++            "turn" to game.turns.toString(), "max_turns" to maxTurns.toString(), "civ" to s(me.civName),
++            "gold" to me.gold.toString(), "gold_per_turn" to st.gold.toInt().toString(),
++            "science_per_turn" to st.science.toInt().toString(), "culture_per_turn" to st.culture.toInt().toString(),
++            "happiness" to me.getHappiness().toString(),
++            "researching" to s(tech.currentTechnologyName()),
++            "researching_turns" to s(tech.currentTechnologyName()?.let { tech.turnsToTech(it) }),
++            "techs_known" to tech.researchedTechnologies.size.toString(),
++            "researchable" to arr(researchable),
++            "can_adopt_policy" to me.policies.canAdoptPolicy().toString(),
++            "adoptable_policies" to arr(adoptable),
++            "at_war_with" to arr(me.getKnownCivs().filter { me.isAtWarWith(it) }.map { s(it.civName) }.toList()),
++            "cities" to arr(cities), "units" to arr(units),
++            "visible_foreign_units" to arr(enemies.map { foreignUnit(it) }),
++            "visible_foreign_cities" to arr(foreignCities),
++            "notifications" to arr(newNotes.map { s(it) }),
++            "game_over" to (game.turns >= maxTurns || !me.isAlive()).toString(),
++        )
++    }
++
++    private fun cityState(c: City, enemies: List<MapUnit>): String {
++        val cc = c.cityConstructions
++        val center = c.getCenterTile()
++        val near = enemies.filter { it.isMilitary() && (it.civ.isBarbarian || me.isAtWarWith(it.civ)) && it.getTile().aerialDistanceTo(center) <= 3 }
++        val buildUnits = cc.getConstructableUnits().map { obj("name" to s(it.name), "kind" to s("unit"), "turns" to cc.turnsToConstruction(it.name).toString(),
++            "gold_cost" to (if (it.canBePurchasedWithStat(c, com.unciv.models.stats.Stat.Gold)) it.getStatBuyCost(c, com.unciv.models.stats.Stat.Gold).toString() else "null")) }.toList()
++        val buildBuildings = cc.getBuildableBuildings().map { obj("name" to s(it.name), "kind" to s("building"), "turns" to cc.turnsToConstruction(it.name).toString(),
++            "gold_cost" to (if (it.canBePurchasedWithStat(c, com.unciv.models.stats.Stat.Gold)) it.getStatBuyCost(c, com.unciv.models.stats.Stat.Gold).toString() else "null")) }.toList()
++        val bombard = if (c.canBombard()) TargetHelper.getBombardableTiles(c).map { pos(it) }.toList() else emptyList()
++        return obj(
++            "name" to s(c.name), "pos" to pos(center), "pop" to c.population.population.toString(),
++            "hp" to c.health.toString(), "max_hp" to c.getMaxHealth().toString(), "strength" to c.getStrength().toInt().toString(),
++            "producing" to s(cc.currentConstructionName().ifEmpty { null }),
++            "producing_turns" to (if (cc.currentConstructionName().isNotEmpty()) cc.turnsToConstruction(cc.currentConstructionName()).toString() else "null"),
++            "queue" to arr(cc.constructionQueue.map { s(it) }),
++            "food_per_turn" to c.cityStats.currentCityStats.food.toInt().toString(),
++            "production_per_turn" to c.cityStats.currentCityStats.production.toInt().toString(),
++            "garrison" to s(center.militaryUnit?.takeIf { it.civ == me }?.baseUnit?.name),
++            "enemy_military_within_3" to near.size.toString(),
++            "can_build" to arr(buildUnits + buildBuildings),
++            "bombard_targets" to arr(bombard),
++        )
++    }
++
++    private fun unitState(u: MapUnit): String {
++        val t = u.getTile()
++        val actions = UnitActions.getUnitActions(u).filter { it.action != null }.map { it.type.value }.distinct().toList()
++        val attacks = if (u.isMilitary() && u.hasMovement() && !u.isCivilian()) try {
++            TargetHelper.getAttackableEnemies(u, u.movement.getDistanceToTiles()).mapNotNull { at ->
++                val def = at.combatant ?: combatant(at.tileToAttack, false) ?: return@mapNotNull null
++                val att = MapUnitCombatant(u)
++                obj("target" to pos(at.tileToAttack), "from" to pos(at.tileToAttackFrom), "defender" to s(def.getName()),
++                    "defender_hp" to def.getHealth().toString(),
++                    "expected_damage_to_defender" to BattleDamage.calculateDamageToDefender(att, def, at.tileToAttackFrom, 0.5f).toString(),
++                    "expected_damage_to_you" to BattleDamage.calculateDamageToAttacker(att, def, at.tileToAttackFrom, 0.5f).toString())
++            }.distinctBy { it.substringBefore("\"from\"") }
++        } catch (e: Throwable) { emptyList() } else emptyList()
++        val nearby = t.getTilesInDistance(1).filter { it != t }.map { obj("pos" to pos(it), "tile" to s(tileDesc(it)),
++            "unit" to s((it.militaryUnit ?: it.civilianUnit)?.let { mu -> (if (mu.civ == me) "own " else mu.civ.civName + " ") + mu.baseUnit.name })) }.toList()
++        val sites = if (u.hasUnique(com.unciv.models.ruleset.unique.UniqueType.FoundCity)) try {
++            CityLocationTileRanker.getBestTilesToFoundCity(GameView(game, me).getMapUnitView(u), 6, 0f).tileRankMap.entries
++                .sortedByDescending { it.value }.take(4).map { obj("pos" to pos(game.tileMap[it.key.position()]), "score" to it.value.toInt().toString()) }
++        } catch (e: Throwable) { emptyList() } else emptyList()
++        return obj(
++            "id" to u.id.toString(), "type" to s(u.baseUnit.name), "pos" to pos(t), "tile" to s(tileDesc(t)),
++            "hp" to u.health.toString(), "moves_left" to "%.1f".format(u.currentMovement),
++            "strength" to u.baseUnit.strength.toString(), "ranged" to u.baseUnit.rangedStrength.toString(),
++            "military" to u.isMilitary().toString(),
++            "status" to s(when { u.isAutomated() -> "automated"; u.isFortified() -> "fortified"; u.action != null -> u.action; goals.containsKey(u.id) -> "moving to " + goals[u.id]; else -> null }),
++            "actions" to arr(actions.map { s(it) }),
++            "promotions_available" to arr(if (u.promotions.canBePromoted()) u.promotions.getAvailablePromotions().map { s(it.name) }.toList() else emptyList()),
++            "attack_options" to arr(attacks), "adjacent" to arr(nearby), "suggested_city_sites" to arr(sites),
++        )
++    }
++
++    // ------------------------------------------------------------------ actions
++    private fun act(actions: JsonValue?): String {
++        val results = mutableListOf<String>()
++        var a = actions?.child
++        while (a != null) {
++            results.add(obj("action" to s(a.toJson(com.badlogic.gdx.utils.JsonWriter.OutputType.json)), "result" to s(try { doAction(a) } catch (e: Throwable) { "error: $e" })))
++            a = a.next
++        }
++        me.cache.updateCivResources(); me.updateStatsForNextTurn()
++        return obj("results" to arr(results))
++    }
++
++    private fun doAction(a: JsonValue): String {
++        val type = a.getString("type", "")
++        fun unit() = unitById(a.getInt("unit", -1)) ?: throw IllegalArgumentException("no such unit of yours")
++        fun target() = tileAt(a.getInt("x", -999), a.getInt("y", -999)) ?: throw IllegalArgumentException("no such tile")
++        return when (type) {
++            "research" -> {
++                val n = a.getString("tech")
++                if (!me.tech.canBeResearched(n)) throw IllegalArgumentException("cannot research $n now")
++                me.tech.techsToResearch.clear(); me.tech.techsToResearch.add(n); "researching $n"
++            }
++            "produce" -> {
++                val c = cityByName(a.getString("city")) ?: throw IllegalArgumentException("no such city")
++                val item = a.getString("item")
++                val cc = c.cityConstructions
++                val ok = cc.getConstructableUnits().any { it.name == item } || cc.getBuildableBuildings().any { it.name == item }
++                if (!ok) throw IllegalArgumentException("$item cannot be built in ${c.name}")
++                cc.editQueue { clear(); add(item) }; cc.currentConstructionIsUserSet = true; "${c.name} now producing $item"
++            }
++            "buy" -> {
++                val c = cityByName(a.getString("city")) ?: throw IllegalArgumentException("no such city")
++                val item = a.getString("item")
++                val con = c.cityConstructions.getConstructableUnits().firstOrNull { it.name == item }
++                    ?: c.cityConstructions.getBuildableBuildings().firstOrNull { it.name == item }
++                    ?: throw IllegalArgumentException("$item not available in ${c.name}")
++                val ok = c.cityConstructions.purchaseConstruction(con, -1, false, com.unciv.models.stats.Stat.Gold)
++                if (ok) "bought $item in ${c.name}" else throw IllegalArgumentException("cannot buy $item (gold ${me.gold})")
++            }
++            "policy" -> {
++                val p = game.ruleset.policies[a.getString("name")] ?: throw IllegalArgumentException("no such policy")
++                if (!me.policies.canAdoptPolicy() || !me.policies.isAdoptable(p)) throw IllegalArgumentException("cannot adopt ${p.name} now")
++                me.policies.adopt(p); "adopted ${p.name}"
++            }
++            "move" -> {
++                val u = unit(); val dest = target()
++                if (!u.movement.canReach(dest)) throw IllegalArgumentException("unit ${u.id} cannot reach ${dest.position}")
++                u.action = null; u.automated = false
++                goals[u.id] = Pair(dest.position.x, dest.position.y)
++                stepTowardGoal(u)
++                "unit ${u.id} now at ${u.getTile().position.x},${u.getTile().position.y}" + (if (goals.containsKey(u.id)) " (continues next turn)" else " (arrived)")
++            }
++            "attack" -> {
++                val u = unit(); val tt = target()
++                val at = TargetHelper.getAttackableEnemies(u, u.movement.getDistanceToTiles()).firstOrNull { it.tileToAttack == tt }
++                    ?: throw IllegalArgumentException("unit ${u.id} cannot attack ${tt.position} this turn")
++                val defName = (at.combatant ?: combatant(tt, false))?.getName()
++                Battle.moveAndAttack(MapUnitCombatant(u), at)
++                val alive = unitById(u.id)
++                "attacked $defName; your unit hp=${alive?.health ?: 0}; target now: " + (combatant(tt, false)?.let { "${it.getName()} hp=${it.getHealth()}" } ?: "destroyed/captured")
++            }
++            "bombard" -> {
++                val c = cityByName(a.getString("city")) ?: throw IllegalArgumentException("no such city")
++                val tt = target()
++                if (!c.canBombard() || TargetHelper.getBombardableTiles(c).none { it == tt }) throw IllegalArgumentException("${c.name} cannot bombard that tile")
++                val def = combatant(tt, false) ?: throw IllegalArgumentException("nothing to bombard")
++                Battle.attack(CityCombatant(c), def); "bombarded; target hp=${def.getHealth()}"
++            }
++            "unit_action" -> {
++                val u = unit()
++                val name = a.getString("action")
++                val at = UnitActionType.entries.firstOrNull { it.value.equals(name, true) || it.name.equals(name, true) }
++                    ?: throw IllegalArgumentException("unknown action $name")
++                val id = u.id
++                if (at == UnitActionType.FoundCity || at == UnitActionType.Upgrade) consumed.add(id)
++                goals.remove(id)
++                if (!UnitActions.invokeUnitAction(u, at)) { consumed.remove(id); throw IllegalArgumentException("$name not possible for unit $id now") }
++                if (at == UnitActionType.FoundCity) ownedCities.addAll(me.cities.map { it.name })
++                "unit $id: $name done"
++            }
++            "promote" -> {
++                val u = unit(); val p = a.getString("promotion")
++                if (u.promotions.getAvailablePromotions().none { it.name == p }) throw IllegalArgumentException("promotion $p not available")
++                u.promotions.addPromotion(p); "promoted ${u.id} with $p"
++            }
++            else -> throw IllegalArgumentException("unknown action type '$type'")
++        }
++    }
++
++    private fun stepTowardGoal(u: MapUnit) {
++        val g = goals[u.id] ?: return
++        val dest = tileAt(g.first, g.second) ?: run { goals.remove(u.id); return }
++        if (u.getTile() == dest) { goals.remove(u.id); return }
++        if (u.hasMovement()) u.movement.headTowards(dest)
++        if (u.getTile() == dest || !u.movement.canReach(dest)) goals.remove(u.id)
++    }
++
++    private fun endTurn(): String {
++        val before = me.notifications.size
++        val prevUnits = HashMap(me.units.getCivUnits().associate { it.id to it.baseUnit.name })
++        var turnError: String? = null
++        try { game.nextTurn() } catch (e: Throwable) { e.printStackTrace(); turnError = e.toString() }
++        // multi-turn moves the agent already ordered (plain UI "move to" behaviour, same for both arms)
++        for (u in me.units.getCivUnits().toList()) stepTowardGoal(u)
++        val nowIds = me.units.getCivUnits().map { it.id }.toSet()
++        for ((id, _) in prevUnits) if (id !in nowIds && id !in consumed) unitsLost++
++        goals.keys.retainAll(nowIds)
++        val nowCities = me.cities.map { it.name }.toSet()
++        for (n in ownedCities) if (n !in nowCities) citiesLost++
++        ownedCities.retainAll(nowCities); ownedCities.addAll(nowCities)
++        save()
++        val events = me.notifications.map { it.text }
++        return obj("events" to arr(events.map { s(it) }), "turn_error" to s(turnError), "state" to state())
++    }
++
++    private fun save() {
++        val d = saveDir ?: return
++        try { File(d, "turn-%03d.json".format(game.turns)).writeText(UncivFiles.gameInfoToString(game)) } catch (e: Throwable) { System.err.println("save failed: $e") }
++    }
++
++    private fun metrics(): String {
++        val majors = game.civilizations.filter { it.isMajorCiv }
++        val scores = majors.associate { it.civName to it.calculateTotalScore().toInt() }
++        val rank = 1 + majors.count { it != me && scores[it.civName]!! > scores[me.civName]!! }
++        return obj(
++            "turn" to game.turns.toString(), "alive" to me.isAlive().toString(),
++            "score" to (scores[me.civName] ?: 0).toString(), "rank" to rank.toString(),
++            "ai_scores" to obj(*majors.filter { it != me }.map { it.civName to (scores[it.civName] ?: 0).toString() }.toTypedArray()),
++            "cities" to me.cities.size.toString(), "population" to me.getStatForRanking(RankingType.Population).toString(),
++            "techs" to me.tech.researchedTechnologies.size.toString(), "military" to me.getStatForRanking(RankingType.Force).toString(),
++            "production" to me.getStatForRanking(RankingType.Production).toString(),
++            "happiness" to me.getHappiness().toString(), "gold" to me.gold.toString(),
++            "policies" to me.policies.adoptedPolicies.size.toString(),
++            "units_lost" to unitsLost.toString(), "cities_lost" to citiesLost.toString(),
++            "tiles_explored" to me.getStatForRanking(RankingType.TilesExplored).toString(),
++        )
++    }
++}
+diff --git a/core/src/com/unciv/logic/automation/unit/SpecificUnitAutomation.kt b/core/src/com/unciv/logic/automation/unit/SpecificUnitAutomation.kt
+index 71a4672..b975ac4 100644
+--- a/core/src/com/unciv/logic/automation/unit/SpecificUnitAutomation.kt
++++ b/core/src/com/unciv/logic/automation/unit/SpecificUnitAutomation.kt
+@@ -208,7 +208,7 @@ object SpecificUnitAutomation {
+         val foundCityAction = UnitActionsFromUniques.getFoundCityAction(unit, unit.civ.gameInfo.tileMap[bestCityLocation.position()])
+         if (foundCityAction?.action == null) { // this means either currentMove == 0 or city within 3 tiles
+             if (unit.hasMovement() && !unit.civ.isOneCityChallenger()) // therefore, city within 3 tiles
+-                throw Exception("City within distance")
++                return  // failproof-arcade: upstream throws "City within distance" here, which aborts the whole turn for every civ
+             return
+         }
+ 
+diff --git a/core/src/com/unciv/logic/civilization/managers/TurnManager.kt b/core/src/com/unciv/logic/civilization/managers/TurnManager.kt
+index dfd55d4..37cda60 100644
+--- a/core/src/com/unciv/logic/civilization/managers/TurnManager.kt
++++ b/core/src/com/unciv/logic/civilization/managers/TurnManager.kt
+@@ -79,7 +79,7 @@ class TurnManager(val civInfo: Civilization) {
+         if (civInfo.playerType == PlayerType.Human && UncivGame.Current.settings.automatedUnitsMoveOnTurnStart) {
+             civInfo.hasMovedAutomatedUnits = true
+             for (unit in civInfo.units.getCivUnits())
+-                unit.doAction()
++                try { unit.doAction() } catch (e: Exception) { unit.automated = false; unit.action = null }  // failproof-arcade: an automation error must not abort the turn
+         } else civInfo.hasMovedAutomatedUnits = false
+ 
+         for (tradeRequest in civInfo.tradeRequests.toList()) { // remove trade requests where one of the sides can no longer supply
+diff --git a/core/src/com/unciv/logic/map/mapunit/actions/UnitActions.kt b/core/src/com/unciv/logic/map/mapunit/actions/UnitActions.kt
+index 6e7d0a7..043635e 100644
+--- a/core/src/com/unciv/logic/map/mapunit/actions/UnitActions.kt
++++ b/core/src/com/unciv/logic/map/mapunit/actions/UnitActions.kt
+@@ -123,6 +123,7 @@ object UnitActions {
+         // Air units cannot escort
+         if (unit.baseUnit.isAirUnit()) return
+ 
++        if (!GUI.isWorldLoaded()) return  // failproof-arcade: headless bridge has no world screen
+         val worldScreen = GUI.getWorldScreen()
+         val selectedUnits = worldScreen.bottomUnitTable.selectedUnits
+         if (selectedUnits.size == 2) {
+@@ -271,7 +272,7 @@ object UnitActions {
+                 // If it's on, skips to next unit due to worldScreen.switchToNextUnit() in activateAction
+                 // We don't want to switch twice since then we skip units :)
+                 if (!unit.due && !UncivGame.Current.settings.autoUnitCycle)
+-                    GUI.getWorldScreen().switchToNextUnit()
++                    if (GUI.isWorldLoaded()) GUI.getWorldScreen().switchToNextUnit()  // failproof-arcade
+             }.takeIf { unit.hasMovement() },
+             isCurrentAction = !unit.due
+         ))
+diff --git a/core/src/com/unciv/ui/audio/SoundPlayer.kt b/core/src/com/unciv/ui/audio/SoundPlayer.kt
+index a4f4947..cf4f5af 100644
+--- a/core/src/com/unciv/ui/audio/SoundPlayer.kt
++++ b/core/src/com/unciv/ui/audio/SoundPlayer.kt
+@@ -140,7 +140,8 @@ object SoundPlayer {
+         for (modFolder in getFolders()) {
+             for (extension in SupportedExtensions.entries) {
+                 val path = "${modFolder}sounds$separator$fileName.${extension.name}"
+-                val localFile = UncivGame.Current.files.getLocalFile(path)
++                val localFile = try { UncivGame.Current.files.getLocalFile(path) }
++                    catch (_: UninitializedPropertyAccessException) { return null }  // failproof-arcade: headless engine has no file layer for sounds
+                 if (localFile.exists()) return localFile
+                 val internalFile = Gdx.files.internal(path)
+                 if (internalFile.exists()) return internalFile
+diff --git a/desktop/src/com/unciv/app/desktop/ArcadeLauncher.kt b/desktop/src/com/unciv/app/desktop/ArcadeLauncher.kt
+new file mode 100644
+index 0000000..8255592
+--- /dev/null
++++ b/desktop/src/com/unciv/app/desktop/ArcadeLauncher.kt
+@@ -0,0 +1,13 @@
++package com.unciv.app.desktop
++
++import com.unciv.arcade.ArcadeBridge
++import com.unciv.utils.Log
++
++/** failproof-arcade: headless Unciv with one externally-controlled civ (see core/.../arcade/ArcadeBridge.kt). */
++internal object ArcadeLauncher {
++    @JvmStatic
++    fun main(args: Array<String>) {
++        Log.backend = DesktopLogBackend()
++        ArcadeBridge.run(args)
++    }
++}

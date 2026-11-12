@@ -1,0 +1,7 @@
+# frozen 2026-11-11T17:17:17Z pack=policies/doom-v8-vetoes — report runs must match these hashes
+2cbdd2b04309760a874c8fad664658a40f3642205c64990662c1fde952979b3d  policies/doom-v8-vetoes/doom-policies.mjs
+8f95dd6ccc805188dff2d0ddb8154a028e7b902cc00759354883e4ac1db782df  policies/doom-v8-vetoes/lib/doom/obs.mjs
+41e226bca5dfe4e70ec2ed00efa1b2b418f1342563aefe919f41bbd59b093384  arcade/games/doom/env.py
+# pack digest (as run): 3e66340842e699dd73376484cb8e061a7137a74c813a5928746cf5a633dced36
+# 2026-11-12: two header comments in doom-policies.mjs were reworded for publication. No code changed.
+#   as run, policies/doom-v8-vetoes/doom-policies.mjs hashed d9d40812713736fb7622e582ae1917c19b9007838b111a1d5b17cec2bd497945; the hash above is the published file.

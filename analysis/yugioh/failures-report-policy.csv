@@ -1,0 +1,9 @@
+failure_type,count,duels_scored,example_run_ids
+ended_turn_with_activations_available,67,40,yugioh-policy-report-1111173657-001-2922 yugioh-policy-report-1111173845-002-4b7b yugioh-policy-report-1111173954-004-4edd
+ended_turn_with_extra_deck_summon_available,46,40,yugioh-policy-report-1111173657-000-cc87 yugioh-policy-report-1111173902-003-4e7e yugioh-policy-report-1111174248-005-c9de
+skipped_battle_phase,28,40,yugioh-policy-report-1111173845-002-4b7b yugioh-policy-report-1111173954-004-4edd yugioh-policy-report-1111174307-006-8452
+ended_turn_with_normal_summon_unused,23,40,yugioh-policy-report-1111174307-006-8452 yugioh-policy-report-1111174820-008-aa90 yugioh-policy-report-1111175008-010-b3e6
+skipped_main_phase_2,17,40,yugioh-policy-report-1111173657-001-2922 yugioh-policy-report-1111174556-007-c81e yugioh-policy-report-1111175404-013-f8fd
+invalid_choice,7,40,yugioh-policy-report-1111173954-004-4edd yugioh-policy-report-1111180705-020-55cc yugioh-policy-report-1111181718-030-54e3
+skipped_winnable_battle,6,40,yugioh-policy-report-1111173954-004-4edd yugioh-policy-report-1111174556-007-c81e yugioh-policy-report-1111175344-012-e8fe
+suicide_attack,1,40,yugioh-policy-report-1111180721-021-7af9

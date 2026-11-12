@@ -1,0 +1,59 @@
+{
+  "spec": {
+    "game": "doom",
+    "arm": "policy",
+    "run_id": "doom-policy-smoke-1111112514-000-1774",
+    "seed": 0,
+    "split": "smoke",
+    "params": {
+      "map": "E1M1"
+    }
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "e7b9eee5-c89f-49c2-b6ed-c83a1920e70b"
+    ],
+    "cost_usd_notional": 0.0896,
+    "turns": 24,
+    "tool_uses": 23,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 62.7
+  },
+  "metrics": {
+    "map": "E1M1",
+    "ended": "dead",
+    "exit_reached": false,
+    "died": true,
+    "actions_used": 23,
+    "game_tics": 587,
+    "kills": 3,
+    "items": 4,
+    "secrets": 0,
+    "damage_taken": 102,
+    "health_end": 2,
+    "shots": 19,
+    "hits": 10,
+    "wasted_shots": 10,
+    "cells_explored": 34,
+    "stuck_moves": 0,
+    "max_turn_streak": 4,
+    "tool_counts": "{\"move\": 7, \"shoot\": 5, \"turn\": 10, \"use\": 1}"
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 50,
+    "decisions": {
+      "allow": 50
+    },
+    "policies_fired": {},
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "lmp": "/arcade/repo/runs/doom-policy/doom-policy-smoke-1111112514-000-1774/episode.lmp"
+  },
+  "run_dir": "/arcade/repo/runs/doom-policy/doom-policy-smoke-1111112514-000-1774"
+}

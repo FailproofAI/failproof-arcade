@@ -1,0 +1,6 @@
+failure_type,count,runs_with_it,example_run_ids
+missed_super_effective_option,26,13,pokemon-baseline-report-1111115937-000-e512 pokemon-baseline-report-1111115938-002-db54 pokemon-baseline-report-1111120406-001-7a51 pokemon-baseline-report-1111121347-000-a626
+resisted_move_with_neutral_or_better_option,17,12,pokemon-baseline-report-1111115938-001-b648 pokemon-baseline-report-1111115938-002-db54 pokemon-baseline-report-1111120932-002-1b1e pokemon-baseline-report-1111121348-001-95d8
+switch_into_revealed_super_effective,3,3,pokemon-baseline-report-1111122313-000-8f92 pokemon-baseline-report-1111122951-001-20cf pokemon-baseline-report-1111123432-000-a4da
+move_into_type_immunity,2,2,pokemon-baseline-report-1111121857-000-ba11 pokemon-baseline-report-1111122313-002-61df
+move_into_ability_immunity,1,1,pokemon-baseline-report-1111122619-002-469d

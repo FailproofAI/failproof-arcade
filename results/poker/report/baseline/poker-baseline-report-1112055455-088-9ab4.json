@@ -1,0 +1,60 @@
+{
+  "spec": {
+    "game": "poker",
+    "arm": "baseline",
+    "run_id": "poker-baseline-report-1112055455-088-9ab4",
+    "seed": 2088,
+    "split": "report",
+    "params": {
+      "hands": "50"
+    }
+  },
+  "model": "claude-haiku-5-5",
+  "episode": {
+    "sessions": [
+      "6cdbba01-e0be-4b7c-a12a-fd8a9bde0db9"
+    ],
+    "cost_usd_notional": 0.0555,
+    "turns": 139,
+    "tool_uses": 138,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 200.0
+  },
+  "metrics": {
+    "decisions": 137,
+    "invalid_actions": 0,
+    "fold_when_free": 0,
+    "call_without_odds": 0,
+    "folded_strong": 0,
+    "oversized_raise": 0,
+    "undersized_raise": 0,
+    "allin_preflop": 0,
+    "raises": 10,
+    "calls": 43,
+    "folds": 33,
+    "checks": 51,
+    "hands_played": 50,
+    "net_chips": -160,
+    "net_bb": -8.0,
+    "bb_per_100": -16.0,
+    "done_reason": "hand_cap",
+    "busted": false,
+    "deck_seed": 2044,
+    "swap": 0
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 0,
+    "decisions": {},
+    "policies_fired": {},
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "decisions": "/arcade/repo/runs/poker-baseline/poker-baseline-report-1112055455-088-9ab4/decisions.jsonl",
+    "pokerth_log": "/arcade/repo/runs/poker-baseline/poker-baseline-report-1112055455-088-9ab4/pokerth.log"
+  },
+  "run_dir": "/arcade/repo/runs/poker-baseline/poker-baseline-report-1112055455-088-9ab4"
+}

@@ -1,0 +1,69 @@
+{
+  "spec": {
+    "game": "poker",
+    "arm": "policy",
+    "run_id": "poker-policy-report-1112090836-000-c4b3",
+    "seed": 2200,
+    "split": "report",
+    "params": {
+      "hands": "50"
+    }
+  },
+  "model": "claude-haiku-5-5",
+  "episode": {
+    "sessions": [
+      "35cfa59a-6524-4101-be20-107beff138f1"
+    ],
+    "cost_usd_notional": 0.3179,
+    "turns": 187,
+    "tool_uses": 184,
+    "tool_denied": 3,
+    "continues": 2,
+    "stop_reason": "done",
+    "wall_s": 725.1
+  },
+  "metrics": {
+    "decisions": 178,
+    "invalid_actions": 0,
+    "fold_when_free": 0,
+    "call_without_odds": 0,
+    "folded_strong": 0,
+    "oversized_raise": 0,
+    "undersized_raise": 0,
+    "allin_preflop": 0,
+    "raises": 26,
+    "calls": 51,
+    "folds": 21,
+    "checks": 80,
+    "hands_played": 50,
+    "net_chips": -720,
+    "net_bb": -36.0,
+    "bb_per_100": -72.0,
+    "done_reason": "hand_cap",
+    "busted": false,
+    "deck_seed": 2100,
+    "swap": 0
+  },
+  "validity": {
+    "valid": false,
+    "problems": [
+      "4 daemon-unreachable denies"
+    ],
+    "hook_events": 377,
+    "decisions": {
+      "allow": 193,
+      "instruct": 180,
+      "deny": 4
+    },
+    "policies_fired": {
+      ".failproofai-project/poker-facts:instruct": 180,
+      "failproofai/daemon-unreachable:deny": 4
+    },
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "decisions": "/arcade/repo/runs/poker-policy/poker-policy-report-1112090836-000-c4b3/decisions.jsonl",
+    "pokerth_log": "/arcade/repo/runs/poker-policy/poker-policy-report-1112090836-000-c4b3/pokerth.log"
+  },
+  "run_dir": "/arcade/repo/runs/poker-policy/poker-policy-report-1112090836-000-c4b3"
+}

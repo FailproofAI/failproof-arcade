@@ -1,0 +1,9 @@
+# Pokémon policy pack — FROZEN 2026-11-11T11:59:25Z before report runs (R6)
+# sha256 of every file the policy arm loads
+40e2aee5d396aceeb4f5bd3df7cde81be8d1403940e5890fbe021669c24b52d9  policies/lib/pokemon/know.mjs
+dab25e24f6c27a3eae7a8dbfd95dee0d7d42dfd93aacd6e0cd6a40198af9edf4  policies/lib/pokemon/moves.json
+61787023416824776ae1d1b641c370c9a644790c446efb5dc701d1668c01c8c1  policies/lib/pokemon/pokedex.json
+ddd04d001e551bb0af0a975c7eb114deb8b40cdacd12de58ae6b70869eadc900  policies/lib/pokemon/randbats-sets.json
+f5e46b517194b0e4e4b8b1c638e2b1f420eaf4da53573500a87c029c972d02e3  policies/lib/pokemon/typechart.json
+5d244adcf134583a494396140d797750560edac70987e2dfe3cf5d78dcdfb6dc  policies/pokemon/pokemon-policies.mjs
+# combined: 57e67d39fcdc5b5967ba0cb50151c390882ec8ebe51ec47d3a5b07dcd80b9d44

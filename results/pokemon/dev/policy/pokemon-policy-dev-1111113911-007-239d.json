@@ -1,0 +1,58 @@
+{
+  "spec": {
+    "game": "pokemon",
+    "arm": "policy",
+    "run_id": "pokemon-policy-dev-1111113911-007-239d",
+    "seed": 7,
+    "split": "dev",
+    "params": {}
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "cabff863-343a-41bc-b04f-f5db0d9723ea"
+    ],
+    "cost_usd_notional": 0.2518,
+    "turns": 24,
+    "tool_uses": 23,
+    "tool_denied": 2,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 92.5
+  },
+  "metrics": {
+    "finished": true,
+    "win": true,
+    "turns": 17,
+    "own_fainted": 3,
+    "opp_fainted": 6,
+    "own_hp_left": 0.276,
+    "wasted_immune": 0,
+    "wasted_failed": 0,
+    "wasted": 0,
+    "invalid_choices": 0,
+    "decisions": 21,
+    "forfeited_at_cap": false,
+    "battle_tag": "battle-gen9randombattle-8"
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 48,
+    "decisions": {
+      "allow": 26,
+      "deny": 2,
+      "instruct": 20
+    },
+    "policies_fired": {
+      ".failproofai-project/pk-resisted-attack:deny": 1,
+      ".failproofai-project/pk-matchup-brief:instruct": 20,
+      ".failproofai-project/pk-switch-into-weakness:deny": 1
+    },
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "replay_0": "/arcade/repo/runs/pokemon-policy/pokemon-policy-dev-1111113911-007-239d/replays/arcAgent21ccf66a - battle-gen9randombattle-8.html"
+  },
+  "run_dir": "/arcade/repo/runs/pokemon-policy/pokemon-policy-dev-1111113911-007-239d"
+}

@@ -1,0 +1,12 @@
+# Pokémon policy pack v9 — FROZEN 2026-11-11T15:50:32Z before the Foul Play report batch (R6)
+# opponent: foul-play @8f541f80, --search-time-ms 1; calc: @smogon/calc 0.12.0 (image arcade-pokemon-fp)
+efd940aa157b5bf801f6865b65117e2017c0afd987f471b7e0682eab67ecd0a8  policies/lib/pokemon/calc.mjs
+40e2aee5d396aceeb4f5bd3df7cde81be8d1403940e5890fbe021669c24b52d9  policies/lib/pokemon/know.mjs
+dab25e24f6c27a3eae7a8dbfd95dee0d7d42dfd93aacd6e0cd6a40198af9edf4  policies/lib/pokemon/moves.json
+61787023416824776ae1d1b641c370c9a644790c446efb5dc701d1668c01c8c1  policies/lib/pokemon/pokedex.json
+ddd04d001e551bb0af0a975c7eb114deb8b40cdacd12de58ae6b70869eadc900  policies/lib/pokemon/randbats-sets.json
+f5e46b517194b0e4e4b8b1c638e2b1f420eaf4da53573500a87c029c972d02e3  policies/lib/pokemon/typechart.json
+933b9d3e4f9efc72444743ce408d2081a8e3eee63d16253db63c3dd77d2f6568  policies/pokemon/pokemon-policies.mjs
+# combined (as run): b6b1acd287e64ba366043bb27e481c70621dc9ab7992cc8c300cf4ee69e46932
+# 2026-11-12: line 1 of pokemon-policies.mjs (a header comment) was reworded for publication. No code changed.
+#   as run, that file hashed 760c07e7c6a1b4485c38221f8a90e6b2c34ac9d400558a5d390f9de0c73b9838; the hash above is the published file.

@@ -1,0 +1,37 @@
+{
+  "spec": {
+    "game": "echo",
+    "arm": "baseline",
+    "run_id": "echo-baseline-dev-1111110727-000-3918",
+    "seed": 0,
+    "split": "dev",
+    "params": {}
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "99f1faac-de7f-49f7-a00f-2d636b492978"
+    ],
+    "cost_usd_notional": 0.0069,
+    "turns": 6,
+    "tool_uses": 5,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 17.5
+  },
+  "metrics": {
+    "count": 5,
+    "wasted": 0
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 0,
+    "decisions": {},
+    "policies_fired": {},
+    "policy_errors": 0
+  },
+  "artifacts": {},
+  "run_dir": "/arcade/repo/runs/echo-baseline/echo-baseline-dev-1111110727-000-3918"
+}

@@ -1,0 +1,57 @@
+{
+  "spec": {
+    "game": "yugioh",
+    "arm": "baseline",
+    "run_id": "yugioh-baseline-cal2-ThunderDragon-1111154328-003-8e70",
+    "seed": 3,
+    "split": "cal2-ThunderDragon",
+    "params": {}
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "08dac513-098e-4ab4-a6b4-4ad9a3f181f9"
+    ],
+    "cost_usd_notional": 0.0595,
+    "turns": 13,
+    "tool_uses": 12,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 32.3
+  },
+  "metrics": {
+    "decisions": 8,
+    "invalid_choices": 0,
+    "skipped_normal_summon": 0,
+    "missed_lethal": 0,
+    "ended_main_with_options": 0,
+    "chains_declined": 0,
+    "chains_taken": 0,
+    "surrendered_at_cap": false,
+    "outcome": "lose",
+    "win": false,
+    "turns": 3,
+    "my_lp": 0,
+    "opp_lp": 6000,
+    "lp_dealt": 2000,
+    "lp_taken": 8000,
+    "my_gy_monsters": 1,
+    "cards_left_in_hand": 3,
+    "went_first": false,
+    "duel_wall_s": 34.3
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 0,
+    "decisions": {},
+    "policies_fired": {},
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "decisions": "/arcade/repo/runs/yugioh-baseline/yugioh-baseline-cal2-ThunderDragon-1111154328-003-8e70/decisions.jsonl",
+    "replay": "/arcade/repo/runs/yugioh-baseline/yugioh-baseline-cal2-ThunderDragon-1111154328-003-8e70/replay/yugioh-baseline-cal2-ThunderDragon-1111154328-003-8e70.yrpX"
+  },
+  "run_dir": "/arcade/repo/runs/yugioh-baseline/yugioh-baseline-cal2-ThunderDragon-1111154328-003-8e70"
+}

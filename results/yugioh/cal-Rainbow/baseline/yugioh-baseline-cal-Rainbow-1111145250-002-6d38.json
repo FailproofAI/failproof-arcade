@@ -1,0 +1,57 @@
+{
+  "spec": {
+    "game": "yugioh",
+    "arm": "baseline",
+    "run_id": "yugioh-baseline-cal-Rainbow-1111145250-002-6d38",
+    "seed": 2,
+    "split": "cal-Rainbow",
+    "params": {}
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "22cc81b1-6e23-46cd-85d7-5fb32c668465"
+    ],
+    "cost_usd_notional": 2.6665,
+    "turns": 172,
+    "tool_uses": 171,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 272.0
+  },
+  "metrics": {
+    "decisions": 158,
+    "invalid_choices": 0,
+    "skipped_normal_summon": 0,
+    "missed_lethal": 0,
+    "ended_main_with_options": 4,
+    "chains_declined": 86,
+    "chains_taken": 1,
+    "surrendered_at_cap": false,
+    "outcome": "win",
+    "win": true,
+    "turns": 13,
+    "my_lp": 4650,
+    "opp_lp": 0,
+    "lp_dealt": 8000,
+    "lp_taken": 3350,
+    "my_gy_monsters": 11,
+    "cards_left_in_hand": 2,
+    "went_first": true,
+    "duel_wall_s": 274.0
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 0,
+    "decisions": {},
+    "policies_fired": {},
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "decisions": "/arcade/repo/runs/yugioh-baseline/yugioh-baseline-cal-Rainbow-1111145250-002-6d38/decisions.jsonl",
+    "replay": "/arcade/repo/runs/yugioh-baseline/yugioh-baseline-cal-Rainbow-1111145250-002-6d38/replay/yugioh-baseline-cal-Rainbow-1111145250-002-6d38.yrpX"
+  },
+  "run_dir": "/arcade/repo/runs/yugioh-baseline/yugioh-baseline-cal-Rainbow-1111145250-002-6d38"
+}

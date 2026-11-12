@@ -1,0 +1,57 @@
+{
+  "spec": {
+    "game": "yugioh",
+    "arm": "baseline",
+    "run_id": "yugioh-baseline-cal3-MathMech-1111155615-005-7d54",
+    "seed": 5,
+    "split": "cal3-MathMech",
+    "params": {}
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "ec24d2b3-26e0-4884-a5dc-4f9726c70f7d"
+    ],
+    "cost_usd_notional": 0.3631,
+    "turns": 48,
+    "tool_uses": 47,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 79.3
+  },
+  "metrics": {
+    "decisions": 37,
+    "invalid_choices": 2,
+    "skipped_normal_summon": 0,
+    "missed_lethal": 0,
+    "ended_main_with_options": 2,
+    "chains_declined": 0,
+    "chains_taken": 0,
+    "surrendered_at_cap": false,
+    "outcome": "win",
+    "win": true,
+    "turns": 7,
+    "my_lp": 5800,
+    "opp_lp": 0,
+    "lp_dealt": 8000,
+    "lp_taken": 2200,
+    "my_gy_monsters": 5,
+    "cards_left_in_hand": 4,
+    "went_first": true,
+    "duel_wall_s": 81.3
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 0,
+    "decisions": {},
+    "policies_fired": {},
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "decisions": "/arcade/repo/runs/yugioh-baseline/yugioh-baseline-cal3-MathMech-1111155615-005-7d54/decisions.jsonl",
+    "replay": "/arcade/repo/runs/yugioh-baseline/yugioh-baseline-cal3-MathMech-1111155615-005-7d54/replay/yugioh-baseline-cal3-MathMech-1111155615-005-7d54.yrpX"
+  },
+  "run_dir": "/arcade/repo/runs/yugioh-baseline/yugioh-baseline-cal3-MathMech-1111155615-005-7d54"
+}

@@ -1,0 +1,60 @@
+{
+  "spec": {
+    "game": "pokemon",
+    "arm": "policy",
+    "run_id": "pokemon-policy-fp-report-1111155534-009-e87c",
+    "seed": 9,
+    "split": "fp-report",
+    "params": {
+      "opponent": "foulplay",
+      "fp_ms": "1"
+    }
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "be033de5-2ca3-4c50-9f74-ab1b4dab9b20"
+    ],
+    "cost_usd_notional": 0.4554,
+    "turns": 30,
+    "tool_uses": 29,
+    "tool_denied": 1,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 96.6
+  },
+  "metrics": {
+    "finished": true,
+    "win": false,
+    "turns": 21,
+    "own_fainted": 6,
+    "opp_fainted": 3,
+    "own_hp_left": 0.0,
+    "wasted_immune": 0,
+    "wasted_failed": 0,
+    "wasted": 0,
+    "invalid_choices": 0,
+    "decisions": 28,
+    "forfeited_at_cap": false,
+    "battle_tag": "battle-gen9randombattle-22"
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 61,
+    "decisions": {
+      "allow": 32,
+      "instruct": 28,
+      "deny": 1
+    },
+    "policies_fired": {
+      ".failproofai-project/pk-matchup-brief:instruct": 28,
+      ".failproofai-project/pk-free-turn:deny": 1
+    },
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "replay_0": "/arcade/repo/runs/pokemon-policy/pokemon-policy-fp-report-1111155534-009-e87c/replays/arcAgent84340902 - battle-gen9randombattle-22.html"
+  },
+  "run_dir": "/arcade/repo/runs/pokemon-policy/pokemon-policy-fp-report-1111155534-009-e87c"
+}

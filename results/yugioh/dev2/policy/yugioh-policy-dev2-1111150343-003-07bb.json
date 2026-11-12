@@ -1,0 +1,64 @@
+{
+  "spec": {
+    "game": "yugioh",
+    "arm": "policy",
+    "run_id": "yugioh-policy-dev2-1111150343-003-07bb",
+    "seed": 3,
+    "split": "dev2",
+    "params": {}
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "c8e2ac95-1895-4c39-890e-8817e8ca5b0c"
+    ],
+    "cost_usd_notional": 0.854,
+    "turns": 86,
+    "tool_uses": 85,
+    "tool_denied": 12,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 207.5
+  },
+  "metrics": {
+    "decisions": 64,
+    "invalid_choices": 0,
+    "skipped_normal_summon": 0,
+    "missed_lethal": 0,
+    "ended_main_with_options": 3,
+    "chains_declined": 2,
+    "chains_taken": 0,
+    "surrendered_at_cap": false,
+    "outcome": "win",
+    "win": true,
+    "turns": 9,
+    "my_lp": 6600,
+    "opp_lp": 0,
+    "lp_dealt": 8000,
+    "lp_taken": 1400,
+    "my_gy_monsters": 5,
+    "cards_left_in_hand": 4,
+    "went_first": true,
+    "duel_wall_s": 209.5
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 162,
+    "decisions": {
+      "allow": 150,
+      "deny": 12
+    },
+    "policies_fired": {
+      ".failproofai-project/ygo-card-facts:deny": 4,
+      ".failproofai-project/ygo-unused-resources:deny": 7,
+      ".failproofai-project/ygo-skip-main2:deny": 1
+    },
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "decisions": "/arcade/repo/runs/yugioh-policy/yugioh-policy-dev2-1111150343-003-07bb/decisions.jsonl",
+    "replay": "/arcade/repo/runs/yugioh-policy/yugioh-policy-dev2-1111150343-003-07bb/replay/yugioh-policy-dev2-1111150343-003-07bb.yrpX"
+  },
+  "run_dir": "/arcade/repo/runs/yugioh-policy/yugioh-policy-dev2-1111150343-003-07bb"
+}

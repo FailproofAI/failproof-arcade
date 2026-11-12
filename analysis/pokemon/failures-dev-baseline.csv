@@ -1,0 +1,3 @@
+failure_type,count,runs_with_it,example_run_ids
+missed_super_effective_option,8,6,pokemon-baseline-dev-1111113040-001-fcfe pokemon-baseline-dev-1111113040-002-67bd pokemon-baseline-dev-1111113131-003-736b pokemon-baseline-dev-1111113152-004-92e5
+resisted_move_with_neutral_or_better_option,5,3,pokemon-baseline-dev-1111113040-002-67bd pokemon-baseline-dev-1111113152-004-92e5 pokemon-baseline-dev-1111113205-005-fb6c

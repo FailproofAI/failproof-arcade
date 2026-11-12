@@ -1,0 +1,41 @@
+{
+  "spec": {
+    "game": "echo",
+    "arm": "policy",
+    "run_id": "echo-policy-dev-1111110656-000-0485",
+    "seed": 0,
+    "split": "dev",
+    "params": {}
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "ac04b9a1-c9bc-4c28-8574-0af86982e819"
+    ],
+    "cost_usd_notional": 0.0095,
+    "turns": 6,
+    "tool_uses": 5,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 27.8
+  },
+  "metrics": {
+    "count": 5,
+    "wasted": 0
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 14,
+    "decisions": {
+      "allow": 14
+    },
+    "policies_fired": {
+      ".failproofai-project/echo-no-zero": 5
+    },
+    "policy_errors": 0
+  },
+  "artifacts": {},
+  "run_dir": "/arcade/repo/runs/echo-policy/echo-policy-dev-1111110656-000-0485"
+}

@@ -1,0 +1,66 @@
+{
+  "spec": {
+    "game": "unciv",
+    "arm": "baseline",
+    "run_id": "unciv-baseline-report-1112055123-000-8cca",
+    "seed": 1014,
+    "split": "report",
+    "params": {}
+  },
+  "model": "claude-haiku-5-5",
+  "episode": {
+    "sessions": [
+      "201d4592-5240-4ea3-a4d9-f59fd9c40110"
+    ],
+    "cost_usd_notional": 0.0153,
+    "turns": 67,
+    "tool_uses": 66,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 82.7
+  },
+  "metrics": {
+    "turn": 38,
+    "alive": true,
+    "score": 148,
+    "rank": 3,
+    "ai_scores": {
+      "Greece": 154,
+      "Egypt": 199
+    },
+    "cities": 2,
+    "population": 5,
+    "techs": 8,
+    "military": 107,
+    "production": 11,
+    "happiness": 2,
+    "gold": 81,
+    "policies": 2,
+    "units_lost": 1,
+    "cities_lost": 0,
+    "tiles_explored": 68,
+    "turns_played": 38,
+    "order_errors": 7,
+    "engine_broken": "kotlin.UninitializedPropertyAccessException: lateinit property files has not been initialized",
+    "idle_city_turns": 4,
+    "no_research_turns": 1,
+    "unspent_policy_turns": 14,
+    "threatened_ungarrisoned_turns": 0,
+    "idle_unit_turns": 23,
+    "unhappy_turns": 0,
+    "mistakes_per_turn": 0.5
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 0,
+    "decisions": {},
+    "policies_fired": {},
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "saves": "/arcade/repo/runs/unciv-baseline/unciv-baseline-report-1112055123-000-8cca/saves"
+  },
+  "run_dir": "/arcade/repo/runs/unciv-baseline/unciv-baseline-report-1112055123-000-8cca"
+}

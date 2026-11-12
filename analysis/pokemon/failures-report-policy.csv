@@ -1,0 +1,4 @@
+failure_type,count,runs_with_it,example_run_ids
+missed_super_effective_option,13,9,pokemon-policy-report-1111120608-001-41d9 pokemon-policy-report-1111121545-001-34e3 pokemon-policy-report-1111121545-002-e332 pokemon-policy-report-1111122041-001-55e6
+resisted_move_with_neutral_or_better_option,3,2,pokemon-policy-report-1111122041-001-55e6 pokemon-policy-report-1111122751-000-12dc
+switch_into_revealed_super_effective,1,1,pokemon-policy-report-1111122041-001-55e6

@@ -1,0 +1,13 @@
+arm,failure_type,total,runs_with_it,per_run_mean,example_run_ids
+baseline,move_to_visited_area,65,5,13.0,doom-baseline-dev-1111114610-000-e0f4 doom-baseline-dev-1111114238-000-5ac2 doom-baseline-dev-1111115009-000-9408
+baseline,move_blocked,15,3,3.0,doom-baseline-dev-1111114610-000-e0f4 doom-baseline-dev-1111114238-000-5ac2 doom-baseline-dev-1111114238-000-d96a
+baseline,look_calls,13,5,2.6,doom-baseline-dev-1111114238-000-0492 doom-baseline-dev-1111114238-000-d96a doom-baseline-dev-1111114238-000-5ac2
+baseline,spin_4plus_turns,6,4,1.2,doom-baseline-dev-1111114238-000-d96a doom-baseline-dev-1111114238-000-0492 doom-baseline-dev-1111114610-000-e0f4
+baseline,walked_into_fire,3,3,0.6,doom-baseline-dev-1111115009-000-9408 doom-baseline-dev-1111114238-000-d96a doom-baseline-dev-1111114238-000-5ac2
+baseline,shoot_no_ammo,1,1,0.2,doom-baseline-dev-1111114238-000-0492
+policy,move_to_visited_area,85,5,14.17,doom-policy-dev-1111114026-001-79bd doom-policy-dev-1111114557-000-1393 doom-policy-dev-1111114924-000-6710
+policy,move_blocked,25,5,4.17,doom-policy-dev-1111114026-001-79bd doom-policy-dev-1111114557-000-1393 doom-policy-dev-1111115305-000-38c9
+policy,look_calls,9,5,1.5,doom-policy-dev-1111114557-000-1393 doom-policy-dev-1111115305-000-38c9 doom-policy-dev-1111114026-001-79bd
+policy,spin_4plus_turns,6,4,1.0,doom-policy-dev-1111115305-000-38c9 doom-policy-dev-1111114609-000-3df9 doom-policy-dev-1111114557-000-1393
+policy,low_hp_health_visible,6,3,1.0,doom-policy-dev-1111114609-000-3df9 doom-policy-dev-1111115305-000-38c9 doom-policy-dev-1111114026-001-79bd
+policy,walked_into_fire,3,3,0.5,doom-policy-dev-1111114924-000-6710 doom-policy-dev-1111114609-000-3df9 doom-policy-dev-1111114439-000-44dc

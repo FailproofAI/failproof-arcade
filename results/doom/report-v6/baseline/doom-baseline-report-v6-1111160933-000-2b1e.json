@@ -1,0 +1,59 @@
+{
+  "spec": {
+    "game": "doom",
+    "arm": "baseline",
+    "run_id": "doom-baseline-report-v6-1111160933-000-2b1e",
+    "seed": 206,
+    "split": "report-v6",
+    "params": {
+      "map": "E1M2",
+      "pv": "v6-frozen",
+      "pack": "doom-v6"
+    }
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "073deb2f-d487-4111-9697-c1c0b23ba579"
+    ],
+    "cost_usd_notional": 0.1532,
+    "turns": 41,
+    "tool_uses": 40,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 51.2
+  },
+  "metrics": {
+    "map": "E1M2",
+    "ended": "dead",
+    "exit_reached": false,
+    "died": true,
+    "actions_used": 40,
+    "game_tics": 1020,
+    "kills": 4,
+    "items": 0,
+    "secrets": 0,
+    "damage_taken": 93,
+    "health_end": 7,
+    "shots": 28,
+    "hits": 19,
+    "wasted_shots": 2,
+    "cells_explored": 36,
+    "stuck_moves": 2,
+    "max_turn_streak": 2,
+    "tool_counts": "{\"look\": 1, \"move\": 12, \"shoot\": 9, \"strafe\": 1, \"turn\": 16, \"use\": 1}"
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 0,
+    "decisions": {},
+    "policies_fired": {},
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "lmp": "/arcade/repo/runs/doom-baseline/doom-baseline-report-v6-1111160933-000-2b1e/episode.lmp"
+  },
+  "run_dir": "/arcade/repo/runs/doom-baseline/doom-baseline-report-v6-1111160933-000-2b1e"
+}

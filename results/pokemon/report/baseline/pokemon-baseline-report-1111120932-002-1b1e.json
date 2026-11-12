@@ -1,0 +1,50 @@
+{
+  "spec": {
+    "game": "pokemon",
+    "arm": "baseline",
+    "run_id": "pokemon-baseline-report-1111120932-002-1b1e",
+    "seed": 32,
+    "split": "report",
+    "params": {}
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "45cb8b30-e87d-489e-84de-7482cb098c11"
+    ],
+    "cost_usd_notional": 0.1561,
+    "turns": 15,
+    "tool_uses": 14,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 53.7
+  },
+  "metrics": {
+    "finished": true,
+    "win": true,
+    "turns": 11,
+    "own_fainted": 3,
+    "opp_fainted": 6,
+    "own_hp_left": 0.5,
+    "wasted_immune": 0,
+    "wasted_failed": 1,
+    "wasted": 1,
+    "invalid_choices": 0,
+    "decisions": 14,
+    "forfeited_at_cap": false,
+    "battle_tag": "battle-gen9randombattle-15"
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 0,
+    "decisions": {},
+    "policies_fired": {},
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "replay_0": "/arcade/repo/runs/pokemon-baseline/pokemon-baseline-report-1111120932-002-1b1e/replays/arcAgentdbc259fa - battle-gen9randombattle-15.html"
+  },
+  "run_dir": "/arcade/repo/runs/pokemon-baseline/pokemon-baseline-report-1111120932-002-1b1e"
+}

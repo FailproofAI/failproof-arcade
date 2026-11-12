@@ -1,0 +1,18 @@
+# secrets — never commit
+.secrets/
+*.env
+credentials.json
+# run outputs (raw logs are large; results/*.json are committed)
+runs/
+*.lmp
+*.mp4
+.venv/
+__pycache__/
+node_modules/
+
+third_party/foul-play/
+_vizdoom.ini
+third_party/pokerth-src/
+analysis/*/logs/
+analysis/doom/claims/
+results/*/.claims/

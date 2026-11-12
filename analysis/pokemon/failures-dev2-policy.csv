@@ -1,0 +1,3 @@
+failure_type,count,runs_with_it,example_run_ids
+missed_super_effective_option,10,5,pokemon-policy-dev2-1111114315-001-02aa pokemon-policy-dev2-1111114521-003-f0ae pokemon-policy-dev2-1111114534-004-4ab2 pokemon-policy-dev2-1111114643-006-d27b
+resisted_move_with_neutral_or_better_option,2,1,pokemon-policy-dev2-1111114723-008-682a

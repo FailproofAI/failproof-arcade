@@ -1,0 +1,58 @@
+{
+  "spec": {
+    "game": "pokemon",
+    "arm": "policy",
+    "run_id": "pokemon-policy-fp-v5a-1111150007-007-ae0d",
+    "seed": 7,
+    "split": "fp-v5a",
+    "params": {
+      "opponent": "foulplay",
+      "fp_ms": "30"
+    }
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "1aff7d5f-3f42-4119-be6b-31397355162f"
+    ],
+    "cost_usd_notional": 4.4132,
+    "turns": 47,
+    "tool_uses": 38,
+    "tool_denied": 11,
+    "continues": 8,
+    "stop_reason": "agent_quit",
+    "wall_s": 163.4
+  },
+  "metrics": {
+    "finished": false,
+    "win": false,
+    "turns": 19,
+    "own_fainted": 5,
+    "opp_fainted": 3,
+    "own_hp_left": 0.004,
+    "wasted_immune": 1,
+    "wasted_failed": 0,
+    "wasted": 1,
+    "invalid_choices": 2,
+    "decisions": 23,
+    "forfeited_at_cap": true,
+    "battle_tag": "battle-gen9randombattle-8"
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 85,
+    "decisions": {
+      "allow": 38,
+      "instruct": 36,
+      "deny": 11
+    },
+    "policies_fired": {
+      ".failproofai-project/pk-matchup-brief:instruct": 36,
+      ".failproofai-project/pk-immune-move:deny": 11
+    },
+    "policy_errors": 0
+  },
+  "artifacts": {},
+  "run_dir": "/arcade/repo/runs/pokemon-policy/pokemon-policy-fp-v5a-1111150007-007-ae0d"
+}

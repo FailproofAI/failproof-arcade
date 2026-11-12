@@ -1,0 +1,66 @@
+{
+  "spec": {
+    "game": "unciv",
+    "arm": "baseline",
+    "run_id": "unciv-baseline-dev-r1-1112041431-004-82e9",
+    "seed": 204,
+    "split": "dev-r1",
+    "params": {}
+  },
+  "model": "claude-haiku-5-5",
+  "episode": {
+    "sessions": [
+      "a6ae64db-94ba-421a-adb9-30269503df88"
+    ],
+    "cost_usd_notional": 0.0259,
+    "turns": 99,
+    "tool_uses": 98,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 97.9
+  },
+  "metrics": {
+    "turn": 60,
+    "alive": true,
+    "score": 141,
+    "rank": 3,
+    "ai_scores": {
+      "Greece": 367,
+      "Egypt": 301
+    },
+    "cities": 2,
+    "population": 5,
+    "techs": 8,
+    "military": 149,
+    "production": 9,
+    "happiness": -2,
+    "gold": -200,
+    "policies": 3,
+    "units_lost": 1,
+    "cities_lost": 0,
+    "tiles_explored": 90,
+    "turns_played": 60,
+    "order_errors": 11,
+    "engine_broken": null,
+    "idle_city_turns": 21,
+    "no_research_turns": 26,
+    "unspent_policy_turns": 24,
+    "threatened_ungarrisoned_turns": 0,
+    "idle_unit_turns": 11,
+    "unhappy_turns": 27,
+    "mistakes_per_turn": 1.183
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 0,
+    "decisions": {},
+    "policies_fired": {},
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "saves": "/arcade/repo/runs/unciv-baseline/unciv-baseline-dev-r1-1112041431-004-82e9/saves"
+  },
+  "run_dir": "/arcade/repo/runs/unciv-baseline/unciv-baseline-dev-r1-1112041431-004-82e9"
+}

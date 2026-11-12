@@ -1,0 +1,57 @@
+{
+  "spec": {
+    "game": "yugioh",
+    "arm": "baseline",
+    "run_id": "yugioh-baseline-cal2-Dragunity-1111154337-002-860e",
+    "seed": 2,
+    "split": "cal2-Dragunity",
+    "params": {}
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "beecdccd-3ae7-4f64-8daa-1709ee00d815"
+    ],
+    "cost_usd_notional": 0.2419,
+    "turns": 34,
+    "tool_uses": 33,
+    "tool_denied": 0,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 49.6
+  },
+  "metrics": {
+    "decisions": 30,
+    "invalid_choices": 1,
+    "skipped_normal_summon": 0,
+    "missed_lethal": 0,
+    "ended_main_with_options": 1,
+    "chains_declined": 0,
+    "chains_taken": 0,
+    "surrendered_at_cap": false,
+    "outcome": "win",
+    "win": true,
+    "turns": 8,
+    "my_lp": 6000,
+    "opp_lp": 0,
+    "lp_dealt": 8000,
+    "lp_taken": 2000,
+    "my_gy_monsters": 3,
+    "cards_left_in_hand": 5,
+    "went_first": false,
+    "duel_wall_s": 51.6
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 0,
+    "decisions": {},
+    "policies_fired": {},
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "decisions": "/arcade/repo/runs/yugioh-baseline/yugioh-baseline-cal2-Dragunity-1111154337-002-860e/decisions.jsonl",
+    "replay": "/arcade/repo/runs/yugioh-baseline/yugioh-baseline-cal2-Dragunity-1111154337-002-860e/replay/yugioh-baseline-cal2-Dragunity-1111154337-002-860e.yrpX"
+  },
+  "run_dir": "/arcade/repo/runs/yugioh-baseline/yugioh-baseline-cal2-Dragunity-1111154337-002-860e"
+}

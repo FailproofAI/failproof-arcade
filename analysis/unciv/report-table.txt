@@ -1,0 +1,23 @@
+split report: baseline 100, policy 100, paired seeds 100
+metric                        baseline    policy     diff  better/worse  p(sign-flip)
+score                           224.32    244.09   +19.77  64/35        0.002
+rank                              2.23      2.10    -0.13  25/35        0.256
+cities                            2.93      2.97    +0.04  34/30        0.790
+population                        7.81      7.72    -0.09  39/41        0.741
+techs                             9.77     11.83    +2.06  69/17        0.000
+military                        164.33    186.77   +22.44  61/33        0.001
+policies                          2.78      4.52    +1.74  85/ 2        0.000
+tiles_explored                  144.89    151.36    +6.47  57/41        0.251
+units_lost                        1.04      0.79    -0.25  31/36        0.194
+cities_lost                       0.00      0.00    +0.00   0/ 0        1.000
+idle_city_turns                  12.96      0.71   -12.25   0/100        0.000
+no_research_turns                14.72      0.38   -14.34   2/94        0.000
+unspent_policy_turns             29.69      0.30   -29.39   0/99        0.000
+threatened_ungarrisoned_turns      1.96      0.89    -1.07  19/44        0.004
+idle_unit_turns                  17.99     15.18    -2.81  44/53        0.208
+unhappy_turns                    28.99     29.25    +0.26  52/45        0.888
+order_errors                     10.60     11.24    +0.64  55/43        0.337
+mistakes_per_turn                 0.99      0.04    -0.95   0/100        0.000
+turn                             60.00     60.00    +0.00   0/ 0        1.000
+baseline: beat best AI score 23/100; cost $0.035/game notional; wall 2.6 min; stops {'done': 100}; fired {}
+policy: beat best AI score 26/100; cost $0.056/game notional; wall 5.7 min; stops {'done': 100}; fired {'civ-wasted-turn:deny': 971, 'civ-settle-check:deny': 322, 'civ-expansion-facts:deny': 164, 'civ-city-threat:deny': 116, 'civ-civilian-danger:deny': 86, 'civ-losing-attack:deny': 8, 'civ-last-defender:deny': 6}

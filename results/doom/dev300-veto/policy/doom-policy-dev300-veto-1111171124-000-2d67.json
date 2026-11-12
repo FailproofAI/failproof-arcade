@@ -1,0 +1,65 @@
+{
+  "spec": {
+    "game": "doom",
+    "arm": "policy",
+    "run_id": "doom-policy-dev300-veto-1111171124-000-2d67",
+    "seed": 403,
+    "split": "dev300-veto",
+    "params": {
+      "map": "E1M5",
+      "pv": "v8-vetoes",
+      "pack": "doom-v8-vetoes",
+      "budget": "300"
+    }
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "9cfd08b3-66f3-4da2-bcef-b41e36dac6f2"
+    ],
+    "cost_usd_notional": 0.1162,
+    "turns": 35,
+    "tool_uses": 34,
+    "tool_denied": 1,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 50.6
+  },
+  "metrics": {
+    "map": "E1M5",
+    "ended": "dead",
+    "exit_reached": false,
+    "died": true,
+    "actions_used": 33,
+    "game_tics": 768,
+    "kills": 8,
+    "items": 12,
+    "secrets": 0,
+    "damage_taken": 86,
+    "health_end": 26,
+    "shots": 33,
+    "hits": 30,
+    "wasted_shots": 0,
+    "cells_explored": 29,
+    "stuck_moves": 0,
+    "max_turn_streak": 3,
+    "tool_counts": "{\"move\": 6, \"shoot\": 13, \"turn\": 14}"
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 71,
+    "decisions": {
+      "allow": 70,
+      "deny": 1
+    },
+    "policies_fired": {
+      ".failproofai-project/doom-burst-at-low-hp:deny": 1
+    },
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "lmp": "/arcade/repo/runs/doom-policy/doom-policy-dev300-veto-1111171124-000-2d67/episode.lmp"
+  },
+  "run_dir": "/arcade/repo/runs/doom-policy/doom-policy-dev300-veto-1111171124-000-2d67"
+}

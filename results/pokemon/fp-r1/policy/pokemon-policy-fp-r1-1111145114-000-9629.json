@@ -1,0 +1,61 @@
+{
+  "spec": {
+    "game": "pokemon",
+    "arm": "policy",
+    "run_id": "pokemon-policy-fp-r1-1111145114-000-9629",
+    "seed": 0,
+    "split": "fp-r1",
+    "params": {
+      "opponent": "foulplay",
+      "fp_ms": "1000"
+    }
+  },
+  "model": "claude-sonnet-5-5",
+  "episode": {
+    "sessions": [
+      "562c744f-9d78-4385-836e-af7ba7d8d051"
+    ],
+    "cost_usd_notional": 0.4498,
+    "turns": 37,
+    "tool_uses": 36,
+    "tool_denied": 7,
+    "continues": 0,
+    "stop_reason": "done",
+    "wall_s": 123.4
+  },
+  "metrics": {
+    "finished": true,
+    "win": false,
+    "turns": 24,
+    "own_fainted": 6,
+    "opp_fainted": 1,
+    "own_hp_left": 0.0,
+    "wasted_immune": 1,
+    "wasted_failed": 0,
+    "wasted": 1,
+    "invalid_choices": 0,
+    "decisions": 29,
+    "forfeited_at_cap": false,
+    "battle_tag": "battle-gen9randombattle-2"
+  },
+  "validity": {
+    "valid": true,
+    "problems": [],
+    "hook_events": 69,
+    "decisions": {
+      "allow": 33,
+      "instruct": 29,
+      "deny": 7
+    },
+    "policies_fired": {
+      ".failproofai-project/pk-matchup-brief:instruct": 29,
+      ".failproofai-project/pk-weak-attack:deny": 1,
+      ".failproofai-project/pk-doomed-attack:deny": 6
+    },
+    "policy_errors": 0
+  },
+  "artifacts": {
+    "replay_0": "/arcade/repo/runs/pokemon-policy/pokemon-policy-fp-r1-1111145114-000-9629/replays/arcAgentcd52bc23 - battle-gen9randombattle-2.html"
+  },
+  "run_dir": "/arcade/repo/runs/pokemon-policy/pokemon-policy-fp-r1-1111145114-000-9629"
+}
