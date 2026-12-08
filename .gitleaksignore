@@ -1,0 +1,8 @@
+# Findings gitleaks reports in this repository's history that are reviewed and
+# accepted. The org-wide gitleaks check (FailproofAI/.github) reads this file.
+# Format: <commit>:<file>:<rule>:<line>. Add an entry only with a reason.
+
+# Multirole repo-sync webhook tokens from the first commit. They were never
+# reachable (up.sh publishes no ports) and are no longer used; main now carries
+# UNUSED_PLACEHOLDER instead. gitleaks flags one of the four.
+613c73215c2cb57e6937c9261b3d75aa9f737b21:docker/yugioh/multirole-config.json:generic-api-key:33

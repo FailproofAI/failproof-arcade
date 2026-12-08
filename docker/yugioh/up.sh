@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Starts the EDOPro duel server (Multirole) as a sidecar on the arcade-ygo network.
 # Pinned image digest; card scripts/databases sync from Project Ignis on first start.
+# multirole-config.json carries UNUSED_PLACEHOLDER as each repo's webhookToken: no port is
+# published below, so nothing outside the arcade-ygo network can reach the sync webhooks.
+# To use them, set real random tokens in a local copy of the config; never commit them.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 docker network create arcade-ygo >/dev/null 2>&1 || true
