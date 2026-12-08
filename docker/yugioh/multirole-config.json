@@ -9,28 +9,28 @@
    "remote": "https://github.com/ProjectIgnis/CardScripts",
    "path": "./sync/scripts/",
    "webhookPort": 34343,
-   "webhookToken": "8f3238cf53105fad"
+   "webhookToken": "UNUSED_PLACEHOLDER"
   },
   {
    "name": "databases",
    "remote": "https://github.com/ProjectIgnis/BabelCDB",
    "path": "./sync/databases/",
    "webhookPort": 62672,
-   "webhookToken": "0728b05650fed5c6"
+   "webhookToken": "UNUSED_PLACEHOLDER"
   },
   {
    "name": "banlists",
    "remote": "https://github.com/ProjectIgnis/LFLists",
    "path": "./sync/banlists/",
    "webhookPort": 49382,
-   "webhookToken": "6b5b23ffabd53887"
+   "webhookToken": "UNUSED_PLACEHOLDER"
   },
   {
    "name": "bin",
    "remote": "https://github.com/ProjectIgnis/bin",
    "path": "./sync/bin/",
    "webhookPort": 43632,
-   "webhookToken": "cfaeb8487619a310"
+   "webhookToken": "UNUSED_PLACEHOLDER"
   }
  ],
  "banlistProvider": {
