@@ -14,3 +14,11 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["arcade"]
+
+[tool.uv]
+# poke-env asks for orjson, but only to read JSON. Every orjson release has a known
+# memory flaw (GHSA-x24x-6cph-g679), so it is kept out of the install and the lock
+# file: no platform matches the marker below. arcade/games/pokemon/env.py puts the
+# standard json module in its place.
+override-dependencies = ["orjson ; sys_platform == 'never'"]
+environments = ["sys_platform != 'never'"]

@@ -10,8 +10,12 @@ protocol gives types; knowing the chart is the player's job — and the policy a
 edge, if any, comes from the coach knowing it.
 """
 from __future__ import annotations
-import asyncio, json, os, re, threading, time, uuid
+import asyncio, json, os, re, sys, threading, time, uuid
 from pathlib import Path
+
+# poke-env imports orjson only for loads() and JSONDecodeError, which json also has.
+# orjson itself is not installed (see [tool.uv] in pyproject.toml).
+sys.modules.setdefault("orjson", json)
 
 from claude_agent_sdk import tool
 from poke_env import AccountConfiguration
